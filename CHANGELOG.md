@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.4.1](https://github.com/MAXakaWIZARD/Shelfico/compare/v1.4.0...v1.4.1) (2026-12-21)
+
+### Bug Fixes
+
+* fix package name to comply with standards ([2d5abe1](https://github.com/MAXakaWIZARD/Shelfico/commit/2d5abe1aaf828b72188642f777fb5c31b3c7596e))
+
 ## [1.4.0](https://github.com/MAXakaWIZARD/Shelfico/compare/v1.3.1...v1.4.0) (2026-11-21)
 
 ### Features
