@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repo\CustomersRepo;
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -22,7 +22,7 @@ class Customer
     #[ORM\GeneratedValue]
     protected $id;
 
-    #[ORM\Column(type: "datetime", name: "created_at")]
+    #[ORM\Column(type: "datetime_immutable")]
     protected $createdAt;
 
     #[ORM\Column(type: "string", length: 255)]
@@ -42,7 +42,7 @@ class Customer
 
     public function __construct()
     {
-        $this->setCreatedAt(new DateTime());
+        $this->setCreatedAt(new DateTimeImmutable());
         $this->setDebt(0);
         $this->setDeposit(0);
     }

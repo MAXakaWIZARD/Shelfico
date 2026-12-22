@@ -6,7 +6,7 @@ namespace App\Entity;
 
 use App\Entity\Extra\HasTags;
 use App\Repo\ProductsRepo;
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
@@ -27,7 +27,7 @@ class Product
     #[ORM\GeneratedValue]
     protected $id;
 
-    #[ORM\Column(type: "datetime", name: "created_at")]
+    #[ORM\Column(type: "datetime_immutable")]
     protected $createdAt;
 
     #[ORM\Column(type: "string", length: 100)]
@@ -92,7 +92,7 @@ class Product
 
     public function __construct()
     {
-        $this->setCreatedAt(new DateTime());
+        $this->setCreatedAt(new DateTimeImmutable());
         $this->setTags(new ArrayCollection());
         $this->setLastBuyPrice('0');
         $this->setSupplierSalePrice('0');
@@ -196,7 +196,7 @@ class Product
         $this->supplierSalePrice = $supplierSalePrice;
         return $this;
     }
-    
+
     public function getBuyPrice(): string
     {
         return '';

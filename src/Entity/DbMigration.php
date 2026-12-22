@@ -14,9 +14,9 @@ class DbMigration
     #[ORM\Column(type: "string", length: 255)]
     protected $version;
 
-    #[ORM\Column(type: "datetime", name: "executed_at", nullable: true)]
+    #[ORM\Column(type: "datetime_immutable", nullable: true)]
     protected $executedAt;
 
-    #[ORM\Column(type: "integer", name: "execution_time", nullable: true)]
+    #[ORM\Column(type: "integer", nullable: true)]
     protected $executionTime;
 }

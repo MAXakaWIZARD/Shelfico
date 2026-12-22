@@ -16,14 +16,16 @@ class Settings
     public const string CURRENCY_CODE3 = 'CURRENCY_CODE3';
     public const string CURRENCY_SYMBOL = 'CURRENCY_SYMBOL';
     public const string CURRENCY_ICON_CLASS = 'CURRENCY_ICON_CLASS';
-    
+    public const string TIMEZONE = 'TIMEZONE';
+
     protected array $defaultValues = [
-        self::ITEM_DELIVERY_PRICE => 0,        
-        self::PAYMENT_COMISSION_PERCENT => 0,        
+        self::ITEM_DELIVERY_PRICE => 0,
+        self::PAYMENT_COMISSION_PERCENT => 0,
         self::SUPPLIER_DISCOUNT_PERCENT => 20,
         self::CURRENCY_CODE3 => 'USD',
         self::CURRENCY_SYMBOL => '$',
         self::CURRENCY_ICON_CLASS => 'fa-dollar-sign',
+        self::TIMEZONE => 'Europe/Kiev',
     ];
 
     protected EntityManagerInterface $em;

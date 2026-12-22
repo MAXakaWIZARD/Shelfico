@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repo\RestocksRepo;
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -18,7 +18,7 @@ class Restock
     #[ORM\GeneratedValue]
     protected $id;
 
-    #[ORM\Column(type: "datetime", name: "created_at")]
+    #[ORM\Column(type: "datetime_immutable")]
     protected $createdAt;
 
     #[ORM\ManyToOne(targetEntity: Product::class)]
@@ -39,7 +39,7 @@ class Restock
 
     public function __construct(?Product $product = null)
     {
-        $this->setCreatedAt(new DateTime());
+        $this->setCreatedAt(new DateTimeImmutable());
         $this->setProduct($product);
         $this->setPrice('0');
     }

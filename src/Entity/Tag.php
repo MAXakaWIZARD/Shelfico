@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Enum\LabelClass;
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
 use JsonSerializable;
@@ -21,7 +21,7 @@ class Tag implements JsonSerializable
     #[ORM\GeneratedValue]
     protected $id;
 
-    #[ORM\Column(type: "datetime", name: "created_at")]
+    #[ORM\Column(type: "datetime_immutable")]
     protected $createdAt;
 
     #[ORM\Column(type: "string")]
@@ -33,7 +33,7 @@ class Tag implements JsonSerializable
 
     public function __construct()
     {
-        $this->setCreatedAt(new DateTime());
+        $this->setCreatedAt(new DateTimeImmutable());
     }
 
     public function getId(): ?int

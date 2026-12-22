@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repo\OrdersRepo;
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -18,7 +18,7 @@ class Order
     #[ORM\GeneratedValue]
     protected $id;
 
-    #[ORM\Column(type: "datetime", name: "created_at")]
+    #[ORM\Column(type: "datetime_immutable")]
     protected $createdAt;
 
     #[ORM\ManyToOne(targetEntity: Customer::class)]
@@ -52,7 +52,7 @@ class Order
 
     public function __construct(?Customer $customer = null, ?Product $product = null)
     {
-        $this->setCreatedAt(new DateTime());
+        $this->setCreatedAt(new DateTimeImmutable());
         $this->setCustomer($customer);
         $this->setProduct($product);
         $this->setPrice('0');

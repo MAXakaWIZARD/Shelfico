@@ -19,14 +19,14 @@ use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\GreaterThan;
-use Symfony\Component\Validator\Constraints\Type;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class RestockForm extends AbstractForm implements FormTypeInterface
 {
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         parent::buildForm($builder, $options);
-        
+
         $currencySymbol = $this->settings->get(Settings::CURRENCY_SYMBOL);
 
         $builder
@@ -36,15 +36,16 @@ class RestockForm extends AbstractForm implements FormTypeInterface
             ->add('createdAt', DateTimeType::class, [
                 'label' => ' ',
                 'widget' => 'single_text',
-                'input' => 'datetime',
+                'input' => 'datetime_immutable',
+                'view_timezone' => $this->settings->get(Settings::TIMEZONE),
                 'required' => true,
                 'html5' => true,
                 'constraints' => [
-                    new Type(['type' => '\DateTimeInterface']),
+                    new NotBlank(),
                 ],
                 'attr' => [
                     'class' => 'form-control',
-                    'placeholder' => 'YYYY-MM-DD H:I:S',
+                    'placeholder' => 'YYYY-MM-DD H:I',
                 ],
                 'label_attr' => [
                     'class' => 'input-group-text fas fa-clock',

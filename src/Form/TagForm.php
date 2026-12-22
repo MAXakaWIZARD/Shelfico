@@ -6,7 +6,6 @@ namespace App\Form;
 
 use App\Entity\Tag;
 use App\Enum\LabelClass;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
