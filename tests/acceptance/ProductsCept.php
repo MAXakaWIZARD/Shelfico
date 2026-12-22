@@ -9,6 +9,7 @@ $validUrls = [
     ],
     '/products/add' => [],
     '/products/1' => [],
+    '/products/update-stocks' => [],
 ];
 
 foreach ($validUrls as $url => $checks) {

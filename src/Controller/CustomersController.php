@@ -11,9 +11,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-/**
- * @SuppressWarnings(PHPMD.TooManyPublicMethods)
- */
 class CustomersController extends AbstractController
 {
     /**
@@ -67,7 +64,7 @@ class CustomersController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entity = $form->getData();
 
-            if (!$entity->getId()) {
+            if (!$entity->id) {
                 $this->em->persist($entity);
             }
 
@@ -75,12 +72,12 @@ class CustomersController extends AbstractController
 
             $this->addFlash('success', $isEdit ? 'Saved' : 'Created');
 
-            return $this->redirectToRoute('customers.edit', ['id' => $entity->getId()]);
+            return $this->redirectToRoute('customers.edit', ['id' => $entity->id]);
         } else {
             $this->addFlash('error', $this->getFormErrorsAsString($form));
             $this->entity = $entity;
 
-            return $this->editAction($entity->getId());
+            return $this->editAction($entity->id);
         }
     }
 }

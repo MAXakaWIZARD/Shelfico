@@ -12,10 +12,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class TagsController extends AbstractController
 {
-    /**
-     * @var Tag
-     */
-    protected $tagEntity;
+    protected ?Tag $entity = null;
 
     #[Route("/tags", name: "tags")]
     public function indexAction(): Response
@@ -27,8 +24,8 @@ class TagsController extends AbstractController
     #[Route("/tags/add", name: "tags.add")]
     public function editAction(?int $id): Response
     {
-        if ($this->tagEntity) {
-            $tag = $this->tagEntity;
+        if ($this->entity) {
+            $tag = $this->entity;
         } elseif ($id) {
             $tag = $this->findOr404(Tag::class, $id);
         } else {
@@ -65,15 +62,15 @@ class TagsController extends AbstractController
             $this->addFlash('success', $isEdit ? 'Saved' : 'Created');
 
             if ($isEdit) {
-                return $this->redirectToRoute('tags.edit', ['id' => $tag->getId()]);
+                return $this->redirectToRoute('tags.edit', ['id' => $tag->id]);
             } else {
-                return $this->redirectToRoute('tags.add', ['prevCreatedId' => $tag->getId()]);
+                return $this->redirectToRoute('tags.add', ['prevCreatedId' => $tag->id]);
             }
         } else {
             $this->addFlash('error', $this->getFormErrorsAsString($form));
-            $this->tagEntity = $tag;
+            $this->entity = $tag;
 
-            return $this->editAction($tag->getId());
+            return $this->editAction($tag->id);
         }
     }
 }

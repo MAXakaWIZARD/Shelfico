@@ -14,12 +14,12 @@ class RestocksRepo extends EntityRepo
         $rsm = new ResultSetMapping();
         $rsm->addScalarResult('quantity', 'quantity', 'integer');
         $query = $this->getEntityManager()->createNativeQuery(
-            'SELECT 
+            'SELECT
                 SUM(r.quantity) as quantity
             FROM restocks r
             WHERE r.product_id = :productId',
             $rsm
-        )->setParameter('productId', $product->getId());
+        )->setParameter('productId', $product->id);
 
         return (int) $query->getSingleResult()['quantity'];
     }
@@ -29,7 +29,7 @@ class RestocksRepo extends EntityRepo
         $rsm = new ResultSetMapping();
         $rsm->addScalarResult('amount', 'amount', 'decimal');
         $query = $this->getEntityManager()->createNativeQuery(
-            'SELECT 
+            'SELECT
                 SUM(r.quantity * r.price) as amount
             FROM restocks r',
             $rsm
@@ -43,14 +43,14 @@ class RestocksRepo extends EntityRepo
         $rsm = new ResultSetMapping();
         $rsm->addScalarResult('price', 'price', 'decimal');
         $query = $this->getEntityManager()->createNativeQuery(
-            'SELECT 
+            'SELECT
                 r.price
             FROM restocks r
             WHERE r.product_id = :productId
             ORDER BY r.created_at DESC
             LIMIT 1',
             $rsm
-        )->setParameter('productId', $product->getId());
+        )->setParameter('productId', $product->id);
 
         $result = $query->getResult();
 

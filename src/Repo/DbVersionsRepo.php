@@ -20,7 +20,7 @@ class DbVersionsRepo extends EntityRepo
             /** @var DbVersion $currentVersion */
             $currentVersion = $versions[0];
 
-            return $currentVersion->getVersion();
+            return $currentVersion->version;
         }
 
         return '';

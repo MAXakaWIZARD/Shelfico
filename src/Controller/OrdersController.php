@@ -14,9 +14,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-/**
- * @SuppressWarnings(PHPMD.TooManyPublicMethods)
- */
 class OrdersController extends AbstractController
 {
     protected ?Order $entity = null;
@@ -65,34 +62,34 @@ class OrdersController extends AbstractController
             'lang' => $request->query->get('lang') ?? 'EN',
         ]);
     }
-    
+
     #[Route("/orders/mark-paid/{key}", name: "orders.mark-paid")]
     public function markPaidAction(string $key): Response
     {
         /** @var OrdersRepo $repo */
         $repo = $this->getRepo(Order::class);
         $orders = $repo->findByKey($key);
-        
+
         foreach ($orders as $order) {
-            $order->setPaid(true);
+            $order->paid = true;
         }
-        
+
         $this->em->flush();
 
         return $this->redirectToRoute('orders.aggregated');
     }
-    
+
     #[Route("/orders/mark-shipped/{key}", name: "orders.mark-shipped")]
     public function markShippedAction(string $key): Response
     {
         /** @var OrdersRepo $repo */
         $repo = $this->getRepo(Order::class);
         $orders = $repo->findByKey($key);
-        
+
         foreach ($orders as $order) {
-            $order->setShipped(true);
+            $order->shipped = true;
         }
-        
+
         $this->em->flush();
 
         return $this->redirectToRoute('orders.aggregated');
@@ -106,13 +103,13 @@ class OrdersController extends AbstractController
         $data = [];
 
         foreach ($orders as $order) {
-            $key = $order->getCustomer()->getId() . '_' . $order->getCreatedAt()->format('Y-m-d');
+            $key = $order->customer->id . '_' . $order->createdAt->format('Y-m-d');
 
             if (isset($data[$key])) {
                 $record = $data[$key];
             } else {
                 $record = [
-                    'customer' => $order->getCustomer(),
+                    'customer' => $order->customer,
                     'orders' => [],
                     'paid' => true,
                     'shipped' => true,
@@ -124,17 +121,17 @@ class OrdersController extends AbstractController
             }
 
             $record['orders'][] = $order;
-            $record['paid'] = $record['paid'] && $order->isPaid();
-            $record['shipped'] = $record['shipped'] && $order->isShipped();
-            
-            if ($order->isPaid()) {
-                $record['totalPaid'] += $order->getAmount();
+            $record['paid'] = $record['paid'] && $order->paid;
+            $record['shipped'] = $record['shipped'] && $order->shipped;
+
+            if ($order->paid) {
+                $record['totalPaid'] += $order->amount;
             } else {
-                $record['totalDue'] += $order->getAmount();
+                $record['totalDue'] += $order->amount;
             }
-            
-            $record['totalAmount'] += $order->getAmount();
-            $record['totalProfit'] += $order->getProfit();
+
+            $record['totalAmount'] += $order->amount;
+            $record['totalProfit'] += $order->profit;
 
             $data[$key] = $record;
         }
@@ -175,7 +172,7 @@ class OrdersController extends AbstractController
             $entity = $this->findOr404(Order::class, $id);
         } else {
             $entity = new Order();
-            $entity->setQuantity(1);
+            $entity->quantity = 1;
         }
 
         $form = $this->createForm(OrderForm::class, $entity);
@@ -199,7 +196,7 @@ class OrdersController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entity = $form->getData();
 
-            if (!$entity->getId()) {
+            if (!$entity->id) {
                 $this->em->persist($entity);
             }
 
@@ -211,12 +208,12 @@ class OrdersController extends AbstractController
             $productsRepo = $this->getRepo(Product::class);
             $productsRepo->updateStocks();
 
-            return $this->redirectToRoute('orders.edit', ['id' => $entity->getId()]);
+            return $this->redirectToRoute('orders.edit', ['id' => $entity->id]);
         } else {
             $this->addFlash('error', $this->getFormErrorsAsString($form));
             $this->entity = $entity;
 
-            return $this->editAction($entity->getId());
+            return $this->editAction($entity->id);
         }
     }
 }

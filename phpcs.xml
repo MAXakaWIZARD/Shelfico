@@ -4,22 +4,25 @@
     <arg name="cache" value=".phpcs-cache"/>
     <arg name="colors"/>
     <arg name="extensions" value="php"/>
-    
+
     <!-- Show progress -->
     <arg value="p"/>
-    
+
     <!-- Show sniff codes in all reports -->
     <arg value="s"/>
-    
+
     <rule ref="PHPCompatibility">
         <exclude name="PHPCompatibility.ParameterValues.NewTrimCharactersDefault.NotSet"/>
     </rule>
-        
+
     <!-- Check for cross-version support for PHP 8.1 and higher -->
     <config name="testVersion" value="8.5-"/>
 
     <!-- Use PSR-12 as base -->
-    <rule ref="PSR12"/>
+    <rule ref="PSR12">
+        <exclude name="PSR2.Classes.PropertyDeclaration"/>
+        <exclude name="Generic.WhiteSpace.ScopeIndent.IncorrectExact"/>
+    </rule>>
 
     <!-- Paths to check -->
     <file>src</file>
@@ -28,7 +31,7 @@
     <rule ref="Generic.Files.LineLength.TooLong">
         <exclude-pattern>*/Migrations/*</exclude-pattern>
     </rule>
-    
+
     <rule ref="Squiz.WhiteSpace.SuperfluousWhitespace.EndLine">
         <severity>0</severity>
     </rule>

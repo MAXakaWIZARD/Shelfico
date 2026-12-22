@@ -7,7 +7,7 @@ namespace App\Controller;
 use App\Entity\Product;
 use App\Form\ProductForm;
 use App\Repo\ProductsRepo;
-use App\Service\DbSync;
+use App\Service\Warehouse;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,12 +16,10 @@ use Symfony\Component\Routing\Attribute\Route;
 class ProductsController extends AbstractController
 {
     private ?Product $entity = null;
-    private DbSync $dbSync;
 
     public function __construct(
-        DbSync $dbSync
+        private Warehouse $warehouse,
     ) {
-        $this->dbSync = $dbSync;
     }
 
     #[Route("/products", name: "products")]
@@ -72,7 +70,7 @@ class ProductsController extends AbstractController
             /** @var Product $entity */
             $entity = $form->getData();
 
-            if (!$entity->getId()) {
+            if (!$entity->id) {
                 $this->em->persist($entity);
             }
 
@@ -86,12 +84,12 @@ class ProductsController extends AbstractController
 
             $this->addFlash('success', $isEdit ? 'Saved' : 'Created');
 
-            return $this->redirectToRoute('products.edit', ['id' => $entity->getId()]);
+            return $this->redirectToRoute('products.edit', ['id' => $entity->id]);
         } else {
             $this->addFlash('error', $this->getFormErrorsAsString($form));
             $this->entity = $entity;
 
-            return $this->editAction($entity->getId());
+            return $this->editAction($entity->id);
         }
     }
 
@@ -102,7 +100,7 @@ class ProductsController extends AbstractController
         $repo = $this->getRepo(Product::class);
         $repo->updateStocks();
 
-        $this->dbSync->exportStocks();
+        $this->warehouse->exportStocks();
 
         return $this->redirectToRoute('home');
     }

@@ -32,6 +32,8 @@ class RestockForm extends AbstractForm implements FormTypeInterface
         $builder
             ->add('id', HiddenType::class, [
                 'required' => false,
+                'mapped' => false,
+                'data' => $options['data']?->id,
             ])
             ->add('createdAt', DateTimeType::class, [
                 'label' => ' ',
@@ -60,10 +62,10 @@ class RestockForm extends AbstractForm implements FormTypeInterface
                     ;
                 },
                 'choice_label' => function (Product $product) use ($currencySymbol) {
-                    return $product->getTitle()
-                        . ' ' . $product->getSku()
+                    return $product->title
+                        . ' ' . $product->sku
                         . " / $currencySymbol" . (int) $this->warehouse->calcBuyPrice($product)
-                        . " / $currencySymbol" . (int) $product->getSalePrice();
+                        . " / $currencySymbol" . (int) $product->salePrice;
                 },
                 'label' => ' ',
                 'required' => true,
@@ -158,7 +160,7 @@ class RestockForm extends AbstractForm implements FormTypeInterface
         /** @var Restock $restock */
         $restock = $event->getData();
 
-        $event->getForm()->get('amount')->setData($restock->getAmount());
+        $event->getForm()->get('amount')->setData($restock->amount);
     }
 
     public function configureOptions(OptionsResolver $resolver)

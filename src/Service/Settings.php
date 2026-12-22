@@ -45,7 +45,7 @@ class Settings
 
             $settings = $settingsRepo->findAll();
             foreach ($settings as $setting) {
-                $this->settings[$setting->getName()] = $setting->getTypedValue();
+                $this->settings[$setting->name] = $setting->typedValue;
             }
         } catch (Exception) {
             //nothing here

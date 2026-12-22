@@ -13,9 +13,6 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
-/**
- * @SuppressWarnings(PHPMD.TooManyPublicMethods)
- */
 class RestocksController extends AbstractController
 {
     /**
@@ -58,7 +55,7 @@ class RestocksController extends AbstractController
             $entity = $this->findOr404(Restock::class, $id);
         } else {
             $entity = new Restock();
-            $entity->setQuantity(1);
+            $entity->quantity = 1;
         }
 
         $form = $this->createForm(RestockForm::class, $entity);
@@ -82,7 +79,7 @@ class RestocksController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entity = $form->getData();
 
-            if (!$entity->getId()) {
+            if (!$entity->id) {
                 $this->em->persist($entity);
             }
 
@@ -94,12 +91,12 @@ class RestocksController extends AbstractController
             $productsRepo = $this->getRepo(Product::class);
             $productsRepo->updateStocks();
 
-            return $this->redirectToRoute('restocks.edit', ['id' => $entity->getId()]);
+            return $this->redirectToRoute('restocks.edit', ['id' => $entity->id]);
         } else {
             $this->addFlash('error', $this->getFormErrorsAsString($form));
             $this->entity = $entity;
 
-            return $this->editAction($entity->getId());
+            return $this->editAction($entity->id);
         }
     }
 }

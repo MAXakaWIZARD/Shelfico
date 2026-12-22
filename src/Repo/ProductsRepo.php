@@ -13,7 +13,7 @@ use Doctrine\ORM\Query\ResultSetMapping;
 
 class ProductsRepo extends EntityRepo
 {
-    private const DEFAULT_SEARCH_PARAMS = [
+    private const array DEFAULT_SEARCH_PARAMS = [
         'rawTerm' => '',
         'term' => '',
         'compoundTerm' => '',
@@ -36,12 +36,12 @@ class ProductsRepo extends EntityRepo
         $rsm->addScalarResult('color', 'color', 'string');
         $rsm->addScalarResult('cnt', 'cnt', 'integer');
         $query = $this->getEntityManager()->createNativeQuery(
-            'SELECT 
-                COUNT(*) as cnt, 
-                t.id, 
+            'SELECT
+                COUNT(*) as cnt,
+                t.id,
                 t.title,
                 t.color
-            FROM tags t 
+            FROM tags t
             JOIN products_tags mt ON mt.tag_id = t.id
             GROUP BY mt.tag_id
             ORDER BY t.title ASC',
@@ -85,7 +85,7 @@ class ProductsRepo extends EntityRepo
     {
         $price = 0;
         foreach ($products as $product) {
-            $price += $product->getQuantity() * $product->getSalePrice();
+            $price += $product->quantity * $product->salePrice;
         }
 
         return $price;
@@ -115,7 +115,7 @@ class ProductsRepo extends EntityRepo
 
         $builder
             ->join('p.tags', 'tag')
-            ->andWhere($builder->expr()->in('tag.id', [$tag->getId()]));
+            ->andWhere($builder->expr()->in('tag.id', [$tag->id]));
 
         return $builder->getQuery()->getResult();
     }
@@ -139,9 +139,9 @@ class ProductsRepo extends EntityRepo
             $shippedQty = $ordersRepo->getTotalShippedQuantity($product);
             $soldQty = $ordersRepo->getTotalSoldQuantity($product);
 
-            $product->setQuantity($restockedQty - $shippedQty);
-            $product->setTotalSoldQuantity($soldQty);
-            $product->setLastBuyPrice((string) intval($restocksRepo->getLastBuyPrice($product)));
+            $product->quantity = $restockedQty - $shippedQty;
+            $product->totalSoldQuantity = $soldQty;
+            $product->lastBuyPrice = (string) intval($restocksRepo->getLastBuyPrice($product));
         }
 
         $em->flush();

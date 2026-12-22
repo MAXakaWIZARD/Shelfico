@@ -8,23 +8,6 @@ use App\Entity\Tag;
 
 trait HasTags
 {
-    /**
-     * @return Tag[]
-     */
-    public function getTags(): iterable
-    {
-        return $this->tags;
-    }
-
-    /**
-     * @param Tag[] $tags
-     */
-    public function setTags(iterable $tags): self
-    {
-        $this->tags = $tags;
-        return $this;
-    }
-
     public function addTag(Tag $tag): self
     {
         if (!$this->tags->contains($tag)) {
@@ -41,21 +24,8 @@ trait HasTags
 
     public function hasTag(string $tagTitle): bool
     {
-        $tags = $this->getTags();
-        foreach ($tags as $tag) {
-            if ($tag->getTitle() === $tagTitle) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    public function hasTagPrefix(string $tagPrefix): bool
-    {
-        $tags = $this->getTags();
-        foreach ($tags as $tag) {
-            if (strpos($tag->getTitle(), $tagPrefix) === 0) {
+        foreach ($this->tags as $tag) {
+            if ($tag->title === $tagTitle) {
                 return true;
             }
         }

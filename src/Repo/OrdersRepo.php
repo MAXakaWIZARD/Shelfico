@@ -16,7 +16,7 @@ class OrdersRepo extends EntityRepo
         $rsm = new ResultSetMapping();
         $rsm->addScalarResult('profit', 'profit', 'float');
         $query = $this->getEntityManager()->createNativeQuery(
-            'SELECT 
+            'SELECT
                 SUM(o.profit) as profit
             FROM orders o',
             $rsm
@@ -34,12 +34,12 @@ class OrdersRepo extends EntityRepo
         $rsm = new ResultSetMapping();
         $rsm->addScalarResult('quantity', 'quantity', 'integer');
         $query = $this->getEntityManager()->createNativeQuery(
-            'SELECT 
+            'SELECT
                 SUM(o.quantity) as quantity
             FROM orders o
             WHERE o.product_id = :productId',
             $rsm
-        )->setParameter('productId', $product->getId());
+        )->setParameter('productId', $product->id);
 
         return (int) $query->getSingleResult()['quantity'];
     }
@@ -53,12 +53,12 @@ class OrdersRepo extends EntityRepo
         $rsm = new ResultSetMapping();
         $rsm->addScalarResult('quantity', 'quantity', 'integer');
         $query = $this->getEntityManager()->createNativeQuery(
-            'SELECT 
+            'SELECT
                 SUM(o.quantity) as quantity
             FROM orders o
             WHERE o.product_id = :productId AND o.profit > 0',
             $rsm
-        )->setParameter('productId', $product->getId());
+        )->setParameter('productId', $product->id);
 
         return (int) $query->getSingleResult()['quantity'];
     }
@@ -68,7 +68,7 @@ class OrdersRepo extends EntityRepo
         $rsm = new ResultSetMapping();
         $rsm->addScalarResult('amount', 'amount', 'decimal');
         $query = $this->getEntityManager()->createNativeQuery(
-            'SELECT 
+            'SELECT
                 SUM(o.quantity * o.price) as amount
             FROM orders o',
             $rsm

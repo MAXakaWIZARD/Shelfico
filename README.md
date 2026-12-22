@@ -94,6 +94,45 @@ http://shelfico-test/env-check
 
 ## Database management
 
+### Changing DB schema
+1. Change entity mapping
+2. Generate migration
+    ```bash
+    php bin/console doctrine:migrations:diff --formatted
+    ```
+3. Migrate the DB
+    ```bash
+    php bin/console doctrine:migrations:migrate --dry-run -vvv
+   ```
+   ```bash
+    php bin/console doctrine:migrations:migrate
+    ```
+   ```bash
+   php bin/console doctrine:schema:update --force --env=test
+   ```
+4. Clear cache
+    ```bash
+    php bin/console doctrine:cache:clear-metadata
+    php bin/console cache:clear
+    php bin/console doctrine:cache:clear-metadata --env=test
+    php bin/console cache:clear --env=test
+    ```
+5. Change entity form class if needed
+6. Change corresponding form twig template if needed
+
+### Export data
+```bash
+php bin/console app:db-export
+php bin/console app:db-export --dry-run
+```
+
+### Import data
+```bash
+php bin/console app:db-import
+php bin/console app:db-import --env=test
+php bin/console app:db-import --dry-run --env=test
+```
+
 ### Schema creation
 ```bash
 php bin/console doctrine:schema:create --dump-sql
@@ -136,43 +175,4 @@ php bin/console doctrine:migrations:sync-metadata-storage Sync metadata storage
 
 php bin/console doctrine:migrations:execute --up 20200115215514
 php bin/console doctrine:migrations:execute --down 20200115215514
-```
-
-### Changing DB schema
-1. Change entity mapping
-2. Generate migration
-    ```bash
-    php bin/console doctrine:migrations:diff --formatted
-    ```
-3. Migrate the DB
-    ```bash
-    php bin/console doctrine:migrations:migrate --dry-run -vvv
-   ```
-   ```bash
-    php bin/console doctrine:migrations:migrate
-    ```
-   ```bash
-   php bin/console doctrine:schema:update --force --env=test
-   ```
-4. Clear cache
-    ```bash
-    php bin/console doctrine:cache:clear-metadata
-    php bin/console cache:clear
-    php bin/console doctrine:cache:clear-metadata --env=test
-    php bin/console cache:clear --env=test
-    ```
-5. Change entity form class if needed
-6. Change corresponding form twig template if needed
-
-### Export data
-```bash
-php bin/console app:db-export
-php bin/console app:db-export --dry-run
-```
-
-### Import data
-```bash
-php bin/console app:db-import
-php bin/console app:db-import --env=test
-php bin/console app:db-import --dry-run --env=test
 ```

@@ -71,15 +71,15 @@ class SettingsController extends AbstractController
             $this->addFlash('success', $isEdit ? 'Saved' : 'Created');
 
             if ($isEdit) {
-                return $this->redirectToRoute('settings.edit', ['id' => $entity->getId()]);
+                return $this->redirectToRoute('settings.edit', ['id' => $entity->id]);
             } else {
-                return $this->redirectToRoute('settings.add', ['prevCreatedId' => $entity->getId()]);
+                return $this->redirectToRoute('settings.add', ['prevCreatedId' => $entity->id]);
             }
         } else {
             $this->addFlash('error', $this->getFormErrorsAsString($form));
             $this->entity = $entity;
 
-            return $this->editAction($entity->getId());
+            return $this->editAction($entity->id);
         }
     }
 }

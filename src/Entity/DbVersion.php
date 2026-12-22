@@ -16,58 +16,22 @@ class DbVersion
     #[ORM\Id]
     #[ORM\Column(type: "smallint", options: ["unsigned" => true])]
     #[ORM\GeneratedValue]
-    protected $id;
+    private(set) ?int $id = null;
 
     #[ORM\Column(type: "datetime_immutable")]
-    protected $createdAt;
+    public ?DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(type: "string")]
-    protected $version;
+    public string $version = '';
 
     public function __construct(?string $version = null)
     {
-        if (!is_null($version)) {
-            $this->setVersion($version);
-        }
-
-        $this->setCreatedAt(new DateTimeImmutable());
-    }
-
-    public function getId()
-    {
-        return $this->id;
-    }
-
-    public function setId($id): self
-    {
-        $this->id = $id;
-        return $this;
-    }
-
-    public function setCreatedAt(DateTimeInterface $createdAt): self
-    {
-        $this->createdAt = $createdAt;
-        return $this;
-    }
-
-    public function getCreatedAt(): DateTimeInterface
-    {
-        return $this->createdAt;
-    }
-
-    public function getVersion(): string
-    {
-        return $this->version;
-    }
-
-    public function setVersion(string $version): self
-    {
-        $this->version = $version;
-        return $this;
+        $this->version = $version ?? '';
+        $this->createdAt = new DateTimeImmutable();
     }
 
     public function __toString(): string
     {
-        return $this->getVersion();
+        return $this->version;
     }
 }

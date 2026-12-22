@@ -34,6 +34,8 @@ class OrderForm extends AbstractForm implements FormTypeInterface
         $builder
             ->add('id', HiddenType::class, [
                 'required' => false,
+                'mapped' => false,
+                'data' => $options['data']?->id,
             ])
             ->add('createdAt', DateTimeType::class, [
                 'label' => ' ',
@@ -62,7 +64,7 @@ class OrderForm extends AbstractForm implements FormTypeInterface
                     ;
                 },
                 'choice_label' => function (Customer $customer) {
-                    return $customer->getName();
+                    return $customer->name;
                 },
                 'label' => ' ',
                 'required' => true,
@@ -82,12 +84,12 @@ class OrderForm extends AbstractForm implements FormTypeInterface
                     ;
                 },
                 'choice_label' => function (Product $product) use ($currencySymbol) {
-                    return $product->getTitle()
-                        . ' ' . $product->getSku()
-                        . ' / ' . $product->getQuantity() . 'pcs'
-                        . " / $currencySymbol" . (int) $product->getLastBuyPrice()
+                    return $product->title
+                        . ' ' . $product->sku
+                        . ' / ' . $product->quantity . 'pcs'
+                        . " / $currencySymbol" . (int) $product->lastBuyPrice
                         . " / $currencySymbol" . (int) $this->warehouse->calcBuyPrice($product)
-                        . " / $currencySymbol" . (int) $product->getSalePrice();
+                        . " / $currencySymbol" . (int) $product->salePrice;
                 },
                 'label' => ' ',
                 'required' => true,
@@ -242,13 +244,13 @@ class OrderForm extends AbstractForm implements FormTypeInterface
         /** @var Order $order */
         $order = $event->getData();
 
-        $buyPrice = $order->getQuantity()
-            ? ($order->getAmount() - $order->getProfit()) / $order->getQuantity()
+        $buyPrice = $order->quantity
+            ? ($order->amount - $order->profit) / $order->quantity
             : 0;
 
         $event->getForm()->get('buyPrice')->setData($buyPrice);
 
-        $event->getForm()->get('amount')->setData($order->getAmount());
+        $event->getForm()->get('amount')->setData($order->amount);
     }
 
     public function configureOptions(OptionsResolver $resolver)

@@ -23,6 +23,8 @@ class TagForm extends AbstractForm implements FormTypeInterface
         $builder
             ->add('id', HiddenType::class, [
                 'required' => false,
+                'mapped' => false,
+                'data' => $options['data']?->id,
             ])
             ->add('title', TextType::class, [
                 'label' => ' ',

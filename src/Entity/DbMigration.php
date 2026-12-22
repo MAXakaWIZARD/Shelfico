@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -12,11 +13,11 @@ class DbMigration
 {
     #[ORM\Id]
     #[ORM\Column(type: "string", length: 255)]
-    protected $version;
+    public string $version = '';
 
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
-    protected $executedAt;
+    public ?DateTimeImmutable $executedAt = null;
 
     #[ORM\Column(type: "integer", nullable: true)]
-    protected $executionTime;
+    public ?int $executionTime = null;
 }

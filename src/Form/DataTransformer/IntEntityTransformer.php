@@ -38,7 +38,7 @@ class IntEntityTransformer implements DataTransformerInterface
             return '';
         }
 
-        return $entity->getId();
+        return $entity->id;
     }
 
     /**
