@@ -13,7 +13,8 @@ doctrine:
             collate: utf8mb4_general_ci
             engine: InnoDB
         options:
-            1002: 'SET sql_mode=(SELECT REPLACE(@@sql_mode, "ONLY_FULL_GROUP_BY", ""))'
+            # 1002 refers to PDO::MYSQL_ATTR_INIT_COMMAND
+            1002: "SET time_zone = '+00:00', sql_mode=(SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))"
         profiling_collect_backtrace: '%kernel.debug%'
     orm:
         validate_xml_mapping: true

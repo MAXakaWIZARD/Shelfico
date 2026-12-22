@@ -3,6 +3,8 @@
 use Symfony\Component\Dotenv\Dotenv;
 use Symfony\Component\Process\Process;
 
+date_default_timezone_set('UTC');
+
 // Load test environment explicitly
 $_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = 'test';
 
@@ -15,7 +17,7 @@ if ($path === false) {
     throw new \Exception('Failed to determine project path');
 }
 
-echo 'Clearing cache...' . PHP_EOL; 
+echo 'Clearing cache...' . PHP_EOL;
 $process = Process::fromShellCommandline('"' . $_SERVER['BIN_PHP'] . '" bin/console cache:clear --env=test', $path);
 $process->run();
 if (!$process->isSuccessful()) {

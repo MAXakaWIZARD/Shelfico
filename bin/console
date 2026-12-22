@@ -5,6 +5,8 @@ use App\Kernel;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Component\Process\Process;
 
+date_default_timezone_set('UTC');
+
 if (!is_dir(dirname(__DIR__).'/vendor')) {
     throw new LogicException('Dependencies are missing. Try running "composer install".');
 }
@@ -18,14 +20,14 @@ require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
 return function (array $context) {
     $kernel = new Kernel($context['APP_ENV'], (bool) $context['APP_DEBUG']);
     $application = new Application($kernel);
-    
+
     $application->setName('Shélfpico console');
-    
+
     $process = new Process(['git', 'describe', '--tags'], dirname(__DIR__));
     $process->run();
-    
+
     $version = trim($process->getOutput());
     $application->setVersion($version);
-    
+
     return $application;
 };
