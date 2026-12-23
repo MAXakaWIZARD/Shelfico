@@ -39,10 +39,10 @@ class Product
     public string $url = '';
 
     /**
-     * Atomic URL
+     * Supplier product page URL
      */
     #[ORM\Column(type: "string")]
-    public string $atomicUrl = '';
+    public string $supplierUrl = '';
 
     // calculated from orders and restocks
     #[ORM\Column(type: "smallint", options: ["comment" => "Quantity in stock"])]

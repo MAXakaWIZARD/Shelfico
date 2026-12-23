@@ -135,7 +135,7 @@ class ProductForm extends AbstractForm implements FormTypeInterface
                     'title' => 'Manufacturer URL',
                 ],
             ])
-            ->add('atomicUrl', TextType::class, [
+            ->add('supplierUrl', TextType::class, [
                 'label' => ' ',
                 'required' => false,
                 'empty_data' => '',
