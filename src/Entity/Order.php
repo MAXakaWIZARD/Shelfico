@@ -5,8 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repo\OrdersRepo;
-use Brick\Math\BigDecimal;
-use Brick\Math\RoundingMode;
+use App\Utils\Money;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -51,25 +50,21 @@ class Order
     #[ORM\Column(type: "boolean", options: ["default" => false])]
     public bool $shipped = false;
 
-    public string $amount {
+    public Money $amount {
         get {
-            return BigDecimal::of($this->price)
-                ->multipliedBy($this->quantity)
-                ->toScale(2, RoundingMode::HalfUp)
-                ->toString();
+            return new Money($this->price)->mul($this->quantity);
         }
     }
 
-    public string $buyPrice {
+    public Money $buyPrice {
         get {
             if (!$this->quantity) {
-                return '0';
+                return new Money();
             }
 
-            return BigDecimal::of($this->amount)
+            return $this->amount
                 ->minus($this->profit)
-                ->dividedBy($this->quantity, 2, RoundingMode::HalfUp)
-                ->toString();
+                ->div($this->quantity);
         }
     }
 

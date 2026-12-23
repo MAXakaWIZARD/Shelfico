@@ -19,7 +19,6 @@ use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\GreaterThan;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Positive;
 
@@ -66,7 +65,7 @@ class RestockForm extends AbstractForm implements FormTypeInterface
                 'choice_label' => function (Product $product) use ($currencySymbol) {
                     return $product->title
                         . ' ' . $product->sku
-                        . " / $currencySymbol" . (int) $this->warehouse->calcBuyPrice($product)
+                        . " / $currencySymbol" . $this->warehouse->calcBuyPrice($product)->int()
                         . " / $currencySymbol" . (int) $product->salePrice;
                 },
                 'label' => ' ',
@@ -168,7 +167,7 @@ class RestockForm extends AbstractForm implements FormTypeInterface
         /** @var Restock $restock */
         $restock = $event->getData();
 
-        $event->getForm()->get('amount')->setData($restock->amount);
+        $event->getForm()->get('amount')->setData($restock->amount->str());
     }
 
     public function configureOptions(OptionsResolver $resolver)

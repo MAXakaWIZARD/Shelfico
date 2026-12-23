@@ -9,12 +9,11 @@ use App\Entity\Tag;
 use App\Service\Settings;
 use App\Service\Warehouse;
 use App\Utils;
+use App\Utils\Money;
 use Brick\Math\BigDecimal;
-use Brick\Math\RoundingMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Process\Process;
-use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
@@ -102,8 +101,8 @@ class AppExtension extends AbstractExtension
 
     public function formatPrice($content): string
     {
-        if ($content instanceof BigDecimal) {
-            $content = $content->toScale(2, RoundingMode::HalfUp)->toString();
+        if ($content instanceof Money) {
+            $content = (string) $content;
         }
 
         return number_format((float) $content, 2, '.', ' ');
@@ -143,12 +142,12 @@ class AppExtension extends AbstractExtension
         return $this->settings->get($name, $defaultValue);
     }
 
-    public function calcProfit(Product $product): string
+    public function calcProfit(Product $product): Money
     {
         return $this->warehouse->calcProfit($product);
     }
 
-    public function calcBuyPrice(Product $product): string
+    public function calcBuyPrice(Product $product): Money
     {
         return $this->warehouse->calcBuyPrice($product);
     }

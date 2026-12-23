@@ -6,8 +6,7 @@ namespace App\Service;
 
 use App\Entity\Product;
 use App\Repo\ProductsRepo;
-use Brick\Math\BigDecimal;
-use Brick\Math\RoundingMode;
+use App\Utils\Money;
 use Doctrine\ORM\EntityManagerInterface;
 use RuntimeException;
 use Symfony\Component\Console\Helper\Table;
@@ -62,67 +61,53 @@ class Warehouse
         $table->render();
     }
 
-    protected function getCommissionRatio(): string
+    protected function getCommissionRatio(): float
     {
-        return BigDecimal::of($this->settings->get(Settings::PAYMENT_COMISSION_PERCENT))
-            ->plus('100')
-            ->dividedBy('100', 2, RoundingMode::HalfUp)
-            ->toString();
+        return (100 + (int) $this->settings->get(Settings::PAYMENT_COMISSION_PERCENT)) / 100;
     }
 
-    protected function getSupplierDiscountRatio(): string
+    protected function getSupplierDiscountRatio(): float
     {
-        return BigDecimal::of('100')
-            ->minus($this->settings->get(Settings::SUPPLIER_DISCOUNT_PERCENT))
-            ->dividedBy('100', 2, RoundingMode::HalfUp)
-            ->toString();
+        return (100 - (int) $this->settings->get(Settings::SUPPLIER_DISCOUNT_PERCENT)) / 100;
     }
 
-    public function calcBuyPrice(Product $product): string
+    public function calcBuyPrice(Product $product): Money
     {
-        return BigDecimal::of($product->supplierSalePrice)
-            ->multipliedBy($this->getSupplierDiscountRatio())
-            ->multipliedBy($this->getCommissionRatio())
-            ->plus($this->settings->get(Settings::ITEM_DELIVERY_PRICE))
-            ->toScale(2, RoundingMode::HalfUp)
-            ->toString();
+        return new Money($product->supplierSalePrice)
+            ->mul($this->getSupplierDiscountRatio())
+            ->mul($this->getCommissionRatio())
+            ->plus($this->settings->get(Settings::ITEM_DELIVERY_PRICE));
     }
 
     /**
      * @param Product[] $products
      */
-    public function calcTotalBuyPrice(array $products): string
+    public function calcTotalBuyPrice(array $products): Money
     {
-        $price = BigDecimal::of('0');
+        $price = new Money();
         foreach ($products as $product) {
-            $price = BigDecimal::of($this->calcBuyPrice($product))
-                ->multipliedBy($product->quantity)
-                ->plus($price);
+            $price = $price->plus(new Money($this->calcBuyPrice($product))->mul($product->quantity));
         }
 
-        return $price->toScale(2, RoundingMode::HalfUp)->toString();
+        return $price;
     }
 
     /**
      * @param Product[] $products
      */
-    public function calcTotalSalePrice(array $products): string
+    public function calcTotalSalePrice(array $products): Money
     {
-        $price = BigDecimal::of('0');
+        $price = new Money();
         foreach ($products as $product) {
-            $price = BigDecimal::of($product->salePrice)
-                ->multipliedBy($product->quantity)
-                ->plus($price);
+            $price = $price->plus(new Money($product->salePrice)->mul($product->quantity));
         }
 
-        return $price->toScale(2, RoundingMode::HalfUp)->toString();
+        return $price;
     }
 
-    public function calcProfit(Product $product): string
+    public function calcProfit(Product $product): Money
     {
-        return BigDecimal::of($product->salePrice)
-            ->minus($this->calcBuyPrice($product))
-            ->toScale(2, RoundingMode::HalfUp)
-            ->toString();
+        return new Money($product->salePrice)
+            ->minus($this->calcBuyPrice($product));
     }
 }

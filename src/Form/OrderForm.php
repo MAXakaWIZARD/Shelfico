@@ -8,6 +8,7 @@ use App\Entity\Customer;
 use App\Entity\Order;
 use App\Entity\Product;
 use App\Service\Settings;
+use App\Utils\Money;
 use Doctrine\ORM\EntityRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -21,7 +22,6 @@ use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\GreaterThan;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Positive;
 
@@ -90,7 +90,7 @@ class OrderForm extends AbstractForm implements FormTypeInterface
                         . ' ' . $product->sku
                         . ' / ' . $product->quantity . 'pcs'
                         . " / $currencySymbol" . (int) $product->lastBuyPrice
-                        . " / $currencySymbol" . (int) $this->warehouse->calcBuyPrice($product)
+                        . " / $currencySymbol" . $this->warehouse->calcBuyPrice($product)->int()
                         . " / $currencySymbol" . (int) $product->salePrice;
                 },
                 'label' => ' ',
@@ -245,13 +245,26 @@ class OrderForm extends AbstractForm implements FormTypeInterface
         $data = $event->getData();
 
         if ((int) $data['buyPrice'] > 0 && (int) $data['price'] > 0) {
-            $data['profit'] = ($data['price'] - $data['buyPrice']) * $data['quantity'];
+            $data['profit'] = new Money($data['price'])
+                ->minus($data['buyPrice'])
+                ->mul($data['quantity'])
+                ->str();
         } elseif ((int) $data['buyPrice'] > 0 && (int) $data['profit'] == 0) {
-            $data['profit'] = ($data['price'] - $data['buyPrice']) * $data['quantity'];
+            $data['profit'] = new Money($data['price'])
+                ->minus($data['buyPrice'])
+                ->mul($data['quantity'])
+                ->str();
         } elseif ((int) $data['price'] > 0 && (int) $data['profit'] > 0) {
-            $data['buyPrice'] = ($data['price'] * $data['quantity']) - $data['profit'];
+            $data['buyPrice'] = new Money($data['price'])
+                ->mul($data['quantity'])
+                ->minus($data['profit'])
+                ->str();
         } elseif ((int) $data['buyPrice'] > 0 && (int) $data['profit'] > 0) {
-            $data['price'] = (($data['buyPrice'] * $data['quantity']) + $data['profit']) / $data['quantity'];
+            $data['price'] = new Money($data['buyPrice'])
+                ->mul($data['quantity'])
+                ->plus($data['profit'])
+                ->div($data['quantity'])
+                ->str();
         }
 
         $event->setData($data);
@@ -262,8 +275,8 @@ class OrderForm extends AbstractForm implements FormTypeInterface
         /** @var Order $order */
         $order = $event->getData();
 
-        $event->getForm()->get('buyPrice')->setData($order->buyPrice);
-        $event->getForm()->get('amount')->setData($order->amount);
+        $event->getForm()->get('buyPrice')->setData($order->buyPrice->str());
+        $event->getForm()->get('amount')->setData($order->amount->str());
     }
 
     public function configureOptions(OptionsResolver $resolver)

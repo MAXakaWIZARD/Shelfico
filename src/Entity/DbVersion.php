@@ -6,7 +6,6 @@ namespace App\Entity;
 
 use App\Repo\DbVersionsRepo;
 use DateTimeImmutable;
-use DateTimeInterface;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: DbVersionsRepo::class)]

@@ -27,7 +27,6 @@
     </h1>
 
     {% include "orders/list-block.twig" with {
-        showTotals: true,
         showCustomer: customer|default ? false : true
     } %}
 {% endblock %}

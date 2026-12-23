@@ -14,13 +14,7 @@
         <th>Flags</th>
         <th>Note</th>
     </tr>
-    {% set totalQty = 0 %}
-    {% set totalAmount = 0 %}
-    {% set totalProfit = 0 %}
     {% for order in orders %}
-        {% set totalQty = totalQty + order.quantity %}
-        {% set totalAmount = totalAmount + order.amount %}
-        {% set totalProfit = totalProfit + order.profit %}
         <tr>
             <td>
                 <a href="{{ path('orders.edit', {id: order.id}) }}" target="_blank">
@@ -79,16 +73,5 @@
             </td>
         </tr>
     {% endfor %}
-    {% if showTotal|default %}
-    <tr>
-        <td colspan="5">Total</td>
-        <td>{{ totalQty }}</td>
-        <td></td>
-        <td></td>
-        <td>{{ totalAmount | format_price }}</td>
-        <td>{{ totalProfit | format_price }}</td>
-        <td></td>
-    </tr>
-    {% endif %}
 </table>
 {% endif %}

@@ -10,7 +10,7 @@ use App\Entity\Product;
 use App\Form\OrderForm;
 use App\Repo\OrdersRepo;
 use App\Repo\ProductsRepo;
-use Brick\Math\BigDecimal;
+use App\Utils\Money;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -114,10 +114,10 @@ class OrdersController extends AbstractController
                     'orders' => [],
                     'paid' => true,
                     'shipped' => true,
-                    'totalPaid' => BigDecimal::of('0'),
-                    'totalDue' => BigDecimal::of('0'),
-                    'totalAmount' => BigDecimal::of('0'),
-                    'totalProfit' => BigDecimal::of('0'),
+                    'totalPaid' => new Money(),
+                    'totalDue' => new Money(),
+                    'totalAmount' => new Money(),
+                    'totalProfit' => new Money(),
                 ];
             }
 
