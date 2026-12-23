@@ -28,7 +28,7 @@ class Warehouse
         $repo = $this->em->getRepository(Product::class);
         $products = $repo->findBy([], ['title' => 'ASC']);
 
-        $stockFilePath = $this->params->get('paths.stocks_export') . '/stocks.txt';
+        $stockFilePath = $this->params->get('paths.stocks_export_file');
         $file = @fopen($stockFilePath, 'w');
         if (!is_resource($file)) {
             throw new RuntimeException('Failed to open export file: ' . $stockFilePath);

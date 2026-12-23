@@ -19,7 +19,7 @@ parameters:
     bin.php: "%env(BIN_PHP)%"
 
     paths.public: "%kernel.project_dir%/public"
-    paths.stocks_export: "%env(PATH_BACKUP)%"
+    paths.stocks_export_file: "%env(PATH_BACKUP)%/%env(APP_STOCKS_EXPORT_FILE_NAME)%"
     paths.product_images: "%paths.public%%product_images_subdir%"
     paths.db_dumps: "%env(PATH_BACKUP)%/db"
     paths.db_backups: "%env(PATH_BACKUP)%/db-backups"
