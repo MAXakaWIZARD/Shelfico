@@ -7,7 +7,7 @@ $basicCommands = [
     [
         'cmd' => '"' . $_SERVER['BIN_PHP'] . '" bin/console --env=test',
         'output' => [
-            'Shélfpico console',
+            'Shélfico console',
             'Available commands:'
         ]
     ],
@@ -26,7 +26,7 @@ $basicCommands = [
 
 foreach ($basicCommands as $item) {
     $i->runShellCommand($item['cmd'], true);
-    
+
     foreach ($item['output'] as $text) {
         $i->seeInShellOutput($text);
     }
