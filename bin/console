@@ -21,7 +21,7 @@ return function (array $context) {
     $kernel = new Kernel($context['APP_ENV'], (bool) $context['APP_DEBUG']);
     $application = new Application($kernel);
 
-    $application->setName('Shélfpico console');
+    $application->setName('Shélfico console');
 
     $process = new Process(['git', 'describe', '--tags'], dirname(__DIR__));
     $process->run();
