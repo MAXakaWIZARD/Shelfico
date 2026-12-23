@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.6.0](https://github.com/MAXakaWIZARD/Shelfico/compare/v1.5.0...v1.6.0) (2026-12-23)
+
+### Features
+
+* improve money math ([1bc4a51](https://github.com/MAXakaWIZARD/Shelfico/commit/1bc4a5165e33a1b02ec8966bcd2315967569a9ea))
+
 ## [1.5.0](https://github.com/MAXakaWIZARD/Shelfico/compare/v1.4.1...v1.5.0) (2026-12-23)
 
 ### Features
