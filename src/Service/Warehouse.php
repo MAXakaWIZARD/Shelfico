@@ -6,6 +6,8 @@ namespace App\Service;
 
 use App\Entity\Product;
 use App\Repo\ProductsRepo;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use Doctrine\ORM\EntityManagerInterface;
 use RuntimeException;
 use Symfony\Component\Console\Helper\Table;
@@ -51,48 +53,76 @@ class Warehouse
                 $product->sku,
                 $product->title,
                 $product->quantity,
-                (int) $this->calcBuyPrice($product),
-                (int) $product->lastBuyPrice,
-                (int) $product->salePrice,
+                $this->calcBuyPrice($product),
+                $product->lastBuyPrice,
+                $product->salePrice,
             ]);
         }
 
         $table->render();
     }
 
-    protected function getCommissionRatio(): float
+    protected function getCommissionRatio(): string
     {
-        return (100 + (int) $this->settings->get(Settings::PAYMENT_COMISSION_PERCENT)) / 100;
+        return BigDecimal::of($this->settings->get(Settings::PAYMENT_COMISSION_PERCENT))
+            ->plus('100')
+            ->dividedBy('100', 2, RoundingMode::HalfUp)
+            ->toString();
     }
 
-    protected function getSupplierDiscountRatio(): float
+    protected function getSupplierDiscountRatio(): string
     {
-        return (100 - (int) $this->settings->get(Settings::SUPPLIER_DISCOUNT_PERCENT)) / 100;
+        return BigDecimal::of('100')
+            ->minus($this->settings->get(Settings::SUPPLIER_DISCOUNT_PERCENT))
+            ->dividedBy('100', 2, RoundingMode::HalfUp)
+            ->toString();
     }
 
-    public function calcBuyPrice(Product $product): float
+    public function calcBuyPrice(Product $product): string
     {
-        return $product->supplierSalePrice
-            * $this->getSupplierDiscountRatio()
-            * $this->getCommissionRatio()
-            + (int) $this->settings->get(Settings::ITEM_DELIVERY_PRICE);
+        return BigDecimal::of($product->supplierSalePrice)
+            ->multipliedBy($this->getSupplierDiscountRatio())
+            ->multipliedBy($this->getCommissionRatio())
+            ->plus($this->settings->get(Settings::ITEM_DELIVERY_PRICE))
+            ->toScale(2, RoundingMode::HalfUp)
+            ->toString();
     }
 
     /**
      * @param Product[] $products
      */
-    public function calcTotalBuyPrice(array $products): float
+    public function calcTotalBuyPrice(array $products): string
     {
-        $price = 0;
+        $price = BigDecimal::of('0');
         foreach ($products as $product) {
-            $price += $product->quantity * $this->calcBuyPrice($product);
+            $price = BigDecimal::of($this->calcBuyPrice($product))
+                ->multipliedBy($product->quantity)
+                ->plus($price);
         }
 
-        return $price;
+        return $price->toScale(2, RoundingMode::HalfUp)->toString();
     }
 
-    public function calcProfit(Product $product): float
+    /**
+     * @param Product[] $products
+     */
+    public function calcTotalSalePrice(array $products): string
     {
-        return $product->salePrice - $this->calcBuyPrice($product);
+        $price = BigDecimal::of('0');
+        foreach ($products as $product) {
+            $price = BigDecimal::of($product->salePrice)
+                ->multipliedBy($product->quantity)
+                ->plus($price);
+        }
+
+        return $price->toScale(2, RoundingMode::HalfUp)->toString();
+    }
+
+    public function calcProfit(Product $product): string
+    {
+        return BigDecimal::of($product->salePrice)
+            ->minus($this->calcBuyPrice($product))
+            ->toScale(2, RoundingMode::HalfUp)
+            ->toString();
     }
 }

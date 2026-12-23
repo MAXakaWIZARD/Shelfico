@@ -10,6 +10,7 @@ use App\Entity\Product;
 use App\Form\OrderForm;
 use App\Repo\OrdersRepo;
 use App\Repo\ProductsRepo;
+use Brick\Math\BigDecimal;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -113,10 +114,10 @@ class OrdersController extends AbstractController
                     'orders' => [],
                     'paid' => true,
                     'shipped' => true,
-                    'totalPaid' => 0,
-                    'totalDue' => 0,
-                    'totalAmount' => 0,
-                    'totalProfit' => 0,
+                    'totalPaid' => BigDecimal::of('0'),
+                    'totalDue' => BigDecimal::of('0'),
+                    'totalAmount' => BigDecimal::of('0'),
+                    'totalProfit' => BigDecimal::of('0'),
                 ];
             }
 
@@ -125,13 +126,13 @@ class OrdersController extends AbstractController
             $record['shipped'] = $record['shipped'] && $order->shipped;
 
             if ($order->paid) {
-                $record['totalPaid'] += $order->amount;
+                $record['totalPaid'] = $record['totalPaid']->plus($order->amount);
             } else {
-                $record['totalDue'] += $order->amount;
+                $record['totalDue'] = $record['totalDue']->plus($order->amount);
             }
 
-            $record['totalAmount'] += $order->amount;
-            $record['totalProfit'] += $order->profit;
+            $record['totalAmount'] = $record['totalAmount']->plus($order->amount);
+            $record['totalProfit'] = $record['totalProfit']->plus($order->profit);
 
             $data[$key] = $record;
         }

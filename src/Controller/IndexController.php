@@ -15,6 +15,8 @@ use App\Repo\RestocksRepo;
 use App\Service\DbSync;
 use App\Service\Warehouse;
 use App\Utils\EnvChecker;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -60,11 +62,19 @@ class IndexController extends AbstractController
 
         $products = $productsRepo->getProductsForDashboard();
 
+        $inStockSalePrice = $this->warehouse->calcTotalSalePrice($products);
+        $inStockBuyPrice = $this->warehouse->calcTotalBuyPrice($products);
+        $potentialProfit = BigDecimal::of($inStockSalePrice)
+            ->minus($inStockBuyPrice)
+            ->toScale(2, RoundingMode::HalfUp)
+            ->toString();
+
         return $this->render('index/index.twig', [
             'currentDbVersion' => $currentDbVersion,
+            'inStockSalePrice' => $inStockSalePrice,
+            'inStockBuyPrice' => $inStockBuyPrice,
             'totalProfit' => $ordersRepo->getTotalProfit(),
-            'inStockSalePrice' => $productsRepo->getSalePrice($products),
-            'inStockBuyPrice' => $this->warehouse->calcTotalBuyPrice($products),
+            'potentialProfit' => $potentialProfit,
             'totalSpentAmount' => $restocksRepo->getTotalSpentAmount(),
             'totalReceivedAmount' => $ordersRepo->getTotalSpentAmount(),
             'products' => $products,

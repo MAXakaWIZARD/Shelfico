@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Repo\RestocksRepo;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -36,9 +38,12 @@ class Restock
     #[ORM\Column(type: "string", length: 255)]
     public string $url = '';
 
-    public float $amount {
+    public string $amount {
         get {
-            return $this->price * $this->quantity;
+            return BigDecimal::of($this->price)
+                ->multipliedBy($this->quantity)
+                ->toScale(2, RoundingMode::HalfUp)
+                ->toString();
         }
     }
 

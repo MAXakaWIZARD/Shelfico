@@ -12,6 +12,7 @@ use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
@@ -20,6 +21,7 @@ use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\GreaterThan;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Positive;
 
 class RestockForm extends AbstractForm implements FormTypeInterface
 {
@@ -83,7 +85,7 @@ class RestockForm extends AbstractForm implements FormTypeInterface
                 'required' => true,
                 'empty_data' => '0',
                 'constraints' => [
-                    new GreaterThan(['value' => 0]),
+                    new Positive(),
                 ],
                 'attr' => [
                     'class' => 'form-control',
@@ -95,11 +97,15 @@ class RestockForm extends AbstractForm implements FormTypeInterface
                     'title' => 'Quantity',
                 ],
             ])
-            ->add('price', IntegerType::class, [
+            ->add('price', NumberType::class, [
                 'label' => ' ',
                 'required' => true,
+                'html5' => true,
+                'input' => 'string',
+                'scale' => 2,
+                'empty_data' => '0.00',
                 'constraints' => [
-                    new GreaterThan(['value' => 0]),
+                    new Positive(),
                 ],
                 'attr' => [
                     'class' => 'form-control',
@@ -109,10 +115,12 @@ class RestockForm extends AbstractForm implements FormTypeInterface
                     'title' => 'Price',
                 ],
             ])
-            ->add('amount', IntegerType::class, [
+            ->add('amount', NumberType::class, [
                 'label' => ' ',
                 'required' => false,
                 'mapped' => false,
+                'input' => 'string',
+                'scale' => 2,
                 'attr' => [
                     'class' => 'form-control',
                     'disabled' => true,

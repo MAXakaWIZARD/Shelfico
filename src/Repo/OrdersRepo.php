@@ -11,10 +11,10 @@ use Doctrine\ORM\Query\ResultSetMapping;
 
 class OrdersRepo extends EntityRepo
 {
-    public function getTotalProfit(): float
+    public function getTotalProfit(): string
     {
         $rsm = new ResultSetMapping();
-        $rsm->addScalarResult('profit', 'profit', 'float');
+        $rsm->addScalarResult('profit', 'profit', 'decimal');
         $query = $this->getEntityManager()->createNativeQuery(
             'SELECT
                 SUM(o.profit) as profit
@@ -63,7 +63,7 @@ class OrdersRepo extends EntityRepo
         return (int) $query->getSingleResult()['quantity'];
     }
 
-    public function getTotalSpentAmount(): int
+    public function getTotalSpentAmount(): string
     {
         $rsm = new ResultSetMapping();
         $rsm->addScalarResult('amount', 'amount', 'decimal');
@@ -74,7 +74,7 @@ class OrdersRepo extends EntityRepo
             $rsm
         );
 
-        return (int) $query->getSingleResult()['amount'];
+        return $query->getSingleResult()['amount'];
     }
 
     /**

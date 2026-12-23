@@ -9,6 +9,8 @@ use App\Entity\Tag;
 use App\Service\Settings;
 use App\Service\Warehouse;
 use App\Utils;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Process\Process;
@@ -100,7 +102,11 @@ class AppExtension extends AbstractExtension
 
     public function formatPrice($content): string
     {
-        return number_format((float) $content, 0, '.', ' ');
+        if ($content instanceof BigDecimal) {
+            $content = $content->toScale(2, RoundingMode::HalfUp)->toString();
+        }
+
+        return number_format((float) $content, 2, '.', ' ');
     }
 
     /**
@@ -131,18 +137,18 @@ class AppExtension extends AbstractExtension
 
         return null;
     }
-    
+
     public function getSetting(string $name, mixed $defaultValue = null): mixed
     {
         return $this->settings->get($name, $defaultValue);
     }
-    
-    public function calcProfit(Product $product): float
+
+    public function calcProfit(Product $product): string
     {
         return $this->warehouse->calcProfit($product);
     }
-    
-    public function calcBuyPrice(Product $product): float
+
+    public function calcBuyPrice(Product $product): string
     {
         return $this->warehouse->calcBuyPrice($product);
     }

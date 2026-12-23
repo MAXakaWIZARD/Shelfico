@@ -24,7 +24,7 @@ class RestocksRepo extends EntityRepo
         return (int) $query->getSingleResult()['quantity'];
     }
 
-    public function getTotalSpentAmount(): int
+    public function getTotalSpentAmount(): string
     {
         $rsm = new ResultSetMapping();
         $rsm->addScalarResult('amount', 'amount', 'decimal');
@@ -35,7 +35,7 @@ class RestocksRepo extends EntityRepo
             $rsm
         );
 
-        return (int) $query->getSingleResult()['amount'];
+        return $query->getSingleResult()['amount'];
     }
 
     public function getLastBuyPrice(Product $product): string

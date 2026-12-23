@@ -14,6 +14,7 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
@@ -22,6 +23,7 @@ use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\GreaterThan;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Positive;
 
 class OrderForm extends AbstractForm implements FormTypeInterface
 {
@@ -107,7 +109,7 @@ class OrderForm extends AbstractForm implements FormTypeInterface
                 'required' => true,
                 'empty_data' => '0',
                 'constraints' => [
-                    new GreaterThan(['value' => 0]),
+                    new Positive(),
                 ],
                 'attr' => [
                     'class' => 'form-control',
@@ -119,9 +121,13 @@ class OrderForm extends AbstractForm implements FormTypeInterface
                     'title' => 'Quantity',
                 ],
             ])
-            ->add('price', IntegerType::class, [
+            ->add('price', NumberType::class, [
                 'label' => ' ',
                 'required' => true,
+                'html5' => true,
+                'input' => 'string',
+                'scale' => 2,
+                'empty_data' => '0.00',
                 'attr' => [
                     'class' => 'form-control',
                 ],
@@ -130,10 +136,14 @@ class OrderForm extends AbstractForm implements FormTypeInterface
                     'title' => 'Sale price',
                 ],
             ])
-            ->add('buyPrice', IntegerType::class, [
+            ->add('buyPrice', NumberType::class, [
                 'label' => ' ',
                 'required' => false,
                 'mapped' => false,
+                'html5' => true,
+                'input' => 'string',
+                'scale' => 2,
+                'empty_data' => '0.00',
                 'attr' => [
                     'class' => 'form-control',
                 ],
@@ -142,9 +152,13 @@ class OrderForm extends AbstractForm implements FormTypeInterface
                     'title' => 'Buy price',
                 ],
             ])
-            ->add('profit', IntegerType::class, [
+            ->add('profit', NumberType::class, [
                 'label' => ' ',
                 'required' => true,
+                'html5' => true,
+                'input' => 'string',
+                'scale' => 2,
+                'empty_data' => '0.00',
                 'attr' => [
                     'class' => 'form-control',
                     'disabled' => true,
@@ -154,10 +168,14 @@ class OrderForm extends AbstractForm implements FormTypeInterface
                     'title' => 'Profit',
                 ],
             ])
-            ->add('amount', IntegerType::class, [
+            ->add('amount', NumberType::class, [
                 'label' => ' ',
                 'required' => false,
                 'mapped' => false,
+                'html5' => true,
+                'input' => 'string',
+                'scale' => 2,
+                'empty_data' => '0.00',
                 'attr' => [
                     'class' => 'form-control',
                     'disabled' => true,
@@ -244,12 +262,7 @@ class OrderForm extends AbstractForm implements FormTypeInterface
         /** @var Order $order */
         $order = $event->getData();
 
-        $buyPrice = $order->quantity
-            ? ($order->amount - $order->profit) / $order->quantity
-            : 0;
-
-        $event->getForm()->get('buyPrice')->setData($buyPrice);
-
+        $event->getForm()->get('buyPrice')->setData($order->buyPrice);
         $event->getForm()->get('amount')->setData($order->amount);
     }
 

@@ -11,6 +11,7 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
@@ -19,6 +20,7 @@ use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\GreaterThan;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Positive;
 use Symfony\Component\Validator\Constraints\Url;
 
 class ProductForm extends AbstractForm implements FormTypeInterface
@@ -66,11 +68,15 @@ class ProductForm extends AbstractForm implements FormTypeInterface
                     'title' => 'SKU',
                 ],
             ])
-            ->add('supplierSalePrice', IntegerType::class, [
+            ->add('supplierSalePrice', NumberType::class, [
                 'label' => ' ',
                 'required' => true,
+                'html5' => true,
+                'input' => 'string',
+                'scale' => 2,
+                'empty_data' => '0.00',
                 'constraints' => [
-                    new GreaterThan(['value' => 0]),
+                    new Positive(),
                 ],
                 'attr' => [
                     'class' => 'form-control',

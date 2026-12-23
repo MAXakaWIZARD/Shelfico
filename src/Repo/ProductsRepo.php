@@ -79,19 +79,6 @@ class ProductsRepo extends EntityRepo
     }
 
     /**
-     * @param Product[] $products
-     */
-    public function getSalePrice(array $products): float
-    {
-        $price = 0;
-        foreach ($products as $product) {
-            $price += $product->quantity * $product->salePrice;
-        }
-
-        return $price;
-    }
-
-    /**
      * @return Product[]
      */
     public function searchByTerm(string $term): array
@@ -141,7 +128,7 @@ class ProductsRepo extends EntityRepo
 
             $product->quantity = $restockedQty - $shippedQty;
             $product->totalSoldQuantity = $soldQty;
-            $product->lastBuyPrice = (string) intval($restocksRepo->getLastBuyPrice($product));
+            $product->lastBuyPrice = $restocksRepo->getLastBuyPrice($product);
         }
 
         $em->flush();

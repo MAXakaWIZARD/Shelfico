@@ -5,9 +5,9 @@
         <th>Phone</th>
         <th>Shipment</th>
         <th colspan="5">Order</th>
-        <th class="w80">Amount</th>
+        <th class="w100">Amount</th>
         {% if showProfit|default %}
-        <th class="w80">Profit</th>
+        <th class="w100">Profit</th>
         {% endif %}
         <th>Flags</th>
         <th>Receipt</th>
@@ -51,7 +51,7 @@
             <br/>
         {% endfor %}
         </td>
-        <td class="text-right">
+        <td class="text-right w100">
         {% for order in item.orders %}
             <a href="{{ path('orders.edit', {id: order.id}) }}"
                title="Edit order #{{ order.id }}"
@@ -89,10 +89,10 @@
         </td>
         <td class="text-right">
             {{ item.totalAmount | format_price }}
-            {% if item.totalPaid > 0 and item.totalPaid < item.totalAmount %}
+            {% if item.totalPaid.isPositive and item.totalPaid.isLessThan(item.totalAmount) %}
                 <br/><span class="color-green">{{ item.totalPaid | format_price }}</span>
             {% endif %}
-            {% if item.totalDue > 0 %}
+            {% if item.totalDue.isPositive %}
                 <br/><span class="color-red">{{ item.totalDue | format_price }}</span>
             {% endif %}
         </td>
