@@ -1,7 +1,7 @@
 # Shélfico
 Homegrown tiny warehouse engine
 
-![Shélfpico](public/images/logo.jpg)
+![Shélfico](public/images/logo.jpg)
 
 ## Dashboard page
 ![Dashboard](public/images/dashboard.jpg)
@@ -114,8 +114,10 @@ http://shelfico-test/env-check
     ```bash
     php bin/console doctrine:cache:clear-metadata
     php bin/console cache:clear
+    php bin/console cache:warmup
     php bin/console doctrine:cache:clear-metadata --env=test
     php bin/console cache:clear --env=test
+    php bin/console cache:warmup --env=test
     ```
 5. Change entity form class if needed
 6. Change corresponding form twig template if needed
