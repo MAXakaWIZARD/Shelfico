@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.5.0](https://github.com/MAXakaWIZARD/Shelfico/compare/v1.4.1...v1.5.0) (2026-12-23)
+
+### Features
+
+* enforce UTC timezone on both PHP and SQL connection ([8cd3edf](https://github.com/MAXakaWIZARD/Shelfico/commit/8cd3edf2b41d9bd5fde7d113eadf7707080f0bfd))
+* migrate to proper decimal math ([98d14dc](https://github.com/MAXakaWIZARD/Shelfico/commit/98d14dca0e3de160bfd5be304c7b1e99b9c4094b))
+* simplify entities mapping ([a348373](https://github.com/MAXakaWIZARD/Shelfico/commit/a3483735f974f9e36b3ae6526a010e8150d0387a))
+* switch to DateTimeImmmutable and introduce TIMEZONE setting ([b4e0ec5](https://github.com/MAXakaWIZARD/Shelfico/commit/b4e0ec5f63dde7823ec828c460f1d13edc775ae4))
+
+### Bug Fixes
+
+* fix console app name ([09edb2b](https://github.com/MAXakaWIZARD/Shelfico/commit/09edb2ba1abe5bf6fe5e3868e62f9e8ab2ef1095))
+* rename supplier URL field ([5437d4a](https://github.com/MAXakaWIZARD/Shelfico/commit/5437d4a206cf054b30c41e34a8fbb09f447ccb41))
+* use different file name for stocks export in test env ([94d7153](https://github.com/MAXakaWIZARD/Shelfico/commit/94d71532f2b5d57dfe699c9e0840c7ea43e39500))
+
 ## [1.4.1](https://github.com/MAXakaWIZARD/Shelfico/compare/v1.4.0...v1.4.1) (2026-12-21)
 
 ### Bug Fixes
