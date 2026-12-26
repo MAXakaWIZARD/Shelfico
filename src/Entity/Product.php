@@ -72,6 +72,9 @@ class Product
     #[ORM\Column(type: "boolean", options: ["default" => false])]
     public bool $popular = false;
 
+    /**
+     * @var Collection<int, Tag>
+     */
     #[ORM\ManyToMany(targetEntity: Tag::class)]
     #[ORM\JoinTable(name: "products_tags")]
     #[ORM\OrderBy(["title" => "ASC"])]
