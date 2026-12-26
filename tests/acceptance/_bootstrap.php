@@ -1,6 +1,8 @@
 <?php
 
 use Symfony\Component\Dotenv\Dotenv;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Finder\Finder;
 use Symfony\Component\Process\Process;
 
 date_default_timezone_set('UTC');
@@ -41,4 +43,17 @@ foreach ($queries as $query) {
     if ($result !== true) {
         throw new \Exception('Failed to execute bootstrap query: ' . $query);
     }
+}
+
+echo 'Deleting prev output files...' . PHP_EOL;
+
+$fs = new Filesystem();
+$files = new Finder()
+    ->files()
+    ->in($path . '/tests/_output')
+    ->name('*.html');
+foreach ($files as $file) {
+    $filePath = $file->getRealPath();
+    echo "Deleting {$filePath}" . PHP_EOL;
+    $fs->remove($filePath);
 }
