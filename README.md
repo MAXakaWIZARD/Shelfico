@@ -110,7 +110,9 @@ http://shelfico-test/env-check
    ```bash
    php bin/console doctrine:schema:update --force --env=test
    ```
-4. Clear cache
+4. Change entity form class if needed
+5. Change corresponding form twig template if needed
+6. Clear cache
     ```bash
     php bin/console doctrine:cache:clear-metadata
     php bin/console cache:clear
@@ -119,8 +121,6 @@ http://shelfico-test/env-check
     php bin/console cache:clear --env=test
     php bin/console cache:warmup --env=test
     ```
-5. Change entity form class if needed
-6. Change corresponding form twig template if needed
 
 ### Export data
 ```bash
