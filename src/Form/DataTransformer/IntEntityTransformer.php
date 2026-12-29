@@ -32,7 +32,7 @@ class IntEntityTransformer implements DataTransformerInterface
      * @param object|null $entity
      * @return string
      */
-    public function transform($entity)
+    public function transform(mixed $entity): mixed
     {
         if (null === $entity) {
             return '';
@@ -49,7 +49,7 @@ class IntEntityTransformer implements DataTransformerInterface
      * @return object|null
      * @throws TransformationFailedException if object (issue) is not found.
      */
-    public function reverseTransform($entityId)
+    public function reverseTransform(mixed $entityId): mixed
     {
         // No id? It's optional, so that's ok
         if (!$entityId) {
