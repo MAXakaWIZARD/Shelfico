@@ -91,9 +91,9 @@ class AbstractController extends BaseController
      *
      * @param class-string<T> $className
      *
-     * @return T|null
+     * @return T
      */
-    protected function findOr404(string $className, int $id): ?object
+    protected function findOr404(string $className, int $id): object
     {
         /** @var ?AbstractEntity $entity */
         $entity = $this->em->find($className, $id);
