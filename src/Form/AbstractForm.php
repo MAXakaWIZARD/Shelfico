@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Form;
 
-use App\Entity\Extra\HasRatingInterface;
 use App\Service\Settings;
 use App\Service\Warehouse;
 use Doctrine\ORM\EntityManagerInterface;
@@ -31,22 +30,7 @@ abstract class AbstractForm extends AbstractType implements FormTypeInterface
         $this->warehouse = $warehouse;
     }
 
-    public function getRatingChoices(): array
-    {
-        $ratingChoices = [
-            '?' => 0,
-        ];
-        for ($i = 1; $i <= HasRatingInterface::MAX_RATING; $i++) {
-            $ratingChoices[$i] = $i;
-        }
-
-        return $ratingChoices;
-    }
-
-    /**
-     * @return string
-     */
-    public function getBlockPrefix()
+    public function getBlockPrefix(): string
     {
         return '';
     }
