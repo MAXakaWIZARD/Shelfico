@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.7.1](https://github.com/MAXakaWIZARD/Shelfico/compare/v1.7.0...v1.7.1) (2026-12-29)
+
+### Bug Fixes
+
+* add prop types for IntEntityTransformer ([89302e2](https://github.com/MAXakaWIZARD/Shelfico/commit/89302e2c9793702f95bd8de8cebf450c990df1e8))
+* fix findOr404 signature (remove nullable return type) ([8bca5b9](https://github.com/MAXakaWIZARD/Shelfico/commit/8bca5b99c1525c79b07ed0e2f5a2ee8355f0255c))
+
 ## [1.7.0](https://github.com/MAXakaWIZARD/Shelfico/compare/v1.6.0...v1.7.0) (2026-12-29)
 
 ### Features
