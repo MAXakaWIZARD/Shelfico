@@ -19,7 +19,7 @@ class Order
     private(set) ?int $id = null;
 
     #[ORM\Column(type: "datetime_immutable")]
-    public ?DateTimeImmutable $createdAt  = null;
+    public DateTimeImmutable $createdAt;
 
     #[ORM\ManyToOne(targetEntity: Customer::class)]
     #[ORM\JoinColumn(name: "customer_id", referencedColumnName: "id", nullable: false, onDelete: "CASCADE")]

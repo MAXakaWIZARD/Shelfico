@@ -19,7 +19,7 @@ class Restock
     private(set) ?int $id = null;
 
     #[ORM\Column(type: "datetime_immutable")]
-    public ?DateTimeImmutable $createdAt = null;
+    public DateTimeImmutable $createdAt;
 
     #[ORM\ManyToOne(targetEntity: Product::class)]
     #[ORM\JoinColumn(name: "product_id", referencedColumnName: "id", nullable: false, onDelete: "CASCADE")]

@@ -21,7 +21,7 @@ class Tag implements JsonSerializable
     private(set) ?int $id = null;
 
     #[ORM\Column(type: "datetime_immutable")]
-    public ?DateTimeImmutable $createdAt = null;
+    public DateTimeImmutable $createdAt;
 
     #[ORM\Column(type: "string")]
     public string $title = '';

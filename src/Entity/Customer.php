@@ -18,7 +18,7 @@ class Customer
     private(set) ?int $id = null;
 
     #[ORM\Column(type: "datetime_immutable")]
-    public ?DateTimeImmutable $createdAt = null;
+    public DateTimeImmutable $createdAt;
 
     #[ORM\Column(type: "string", length: 255)]
     public string $name = '';
