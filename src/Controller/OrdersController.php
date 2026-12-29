@@ -146,7 +146,7 @@ class OrdersController extends AbstractController
         $customer = $this->findOr404(Customer::class, $id);
 
         return $this->render('orders/index.twig', [
-            'title' => 'Orders by ' . $customer->getName(),
+            'title' => 'Orders by ' . $customer->name,
             'customer' => $customer,
             'orders' => $this->getRepo(Order::class)->findBy(['customer' => $customer], ['createdAt' => 'DESC']),
         ]);
@@ -158,7 +158,7 @@ class OrdersController extends AbstractController
         $product = $this->findOr404(Product::class, $id);
 
         return $this->render('orders/index.twig', [
-            'title' => 'Orders of ' . $product->getTitle(),
+            'title' => 'Orders of ' . $product->title,
             'orders' => $this->getRepo(Order::class)->findBy(['product' => $product], ['createdAt' => 'DESC']),
         ]);
     }

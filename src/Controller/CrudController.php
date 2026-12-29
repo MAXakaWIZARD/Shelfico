@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\AbstractEntity;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -23,10 +24,18 @@ class CrudController extends AbstractController
             $this->abort(Response::HTTP_BAD_REQUEST);
         }
 
-        $entity = $this->em->find('App\\Entity\\' . $entityName, $id);
+        $entityClass = 'App\\Entity\\' . $entityName;
+        if (!class_exists($entityClass)) {
+            $this->abort(Response::HTTP_BAD_REQUEST, sprintf('Entity class "%s" does not exist.', $entityClass));
+        }
+
+        /** @var ?AbstractEntity $entity */
+        $entity = $this->em->find($entityClass, $id);
         if (!is_object($entity)) {
             $this->abort(Response::HTTP_NOT_FOUND);
         }
+
+        $entity->deleteHook();
 
         $this->em->remove($entity);
         $this->em->flush();

@@ -11,7 +11,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity]
 #[ORM\Table(name: "settings")]
 #[ORM\UniqueConstraint(name: "setting_name_idx", columns: ["name"])]
-class Setting
+class Setting extends AbstractEntity
 {
     #[ORM\Id]
     #[ORM\Column(type: "smallint", options: ["unsigned" => true])]

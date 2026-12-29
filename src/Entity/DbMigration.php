@@ -9,7 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
 #[ORM\Table(name: "db_migrations")]
-class DbMigration
+class DbMigration extends AbstractEntity
 {
     #[ORM\Id]
     #[ORM\Column(type: "string", length: 255)]

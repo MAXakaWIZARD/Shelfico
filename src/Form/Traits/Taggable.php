@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Form\Traits;
 
 use App\Entity\Tag;
-use App\Form\AbstractForm;
 use Doctrine\Common\Collections\ArrayCollection;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -14,8 +13,6 @@ trait Taggable
 {
     protected function processTags(array $data): ArrayCollection
     {
-        /** @var AbstractForm $this */
-
         if (!array_key_exists('tag_ids', $data)) {
             $data['tag_ids'] = [];
         }
@@ -29,7 +26,7 @@ trait Taggable
         return $tags;
     }
 
-    protected function addTagsFields(FormBuilderInterface $builder)
+    protected function addTagsFields(FormBuilderInterface $builder): void
     {
         $builder
             ->add('tags', HiddenType::class, [

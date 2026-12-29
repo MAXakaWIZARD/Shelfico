@@ -11,7 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: RestocksRepo::class)]
 #[ORM\Table(name: "restocks")]
-class Restock
+class Restock extends AbstractEntity
 {
     #[ORM\Id]
     #[ORM\Column(type: "smallint", options: ["unsigned" => true])]

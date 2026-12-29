@@ -21,10 +21,9 @@ class IntBoolTransformer implements DataTransformerInterface
 
     /**
      * Transforms a bool to int
-     *
      * @param  bool $boolValue
      *
-     * @return bool
+     * @return int
      */
     public function reverseTransform(mixed $boolValue): mixed
     {

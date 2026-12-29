@@ -14,6 +14,8 @@ $validUrls = [
     '/orders/receipt/1_2020-10-29' => [],
     '/orders/receipt/1_2020-10-29?lang=UA' => [],
     '/orders/aggregated' => [],
+    '/orders/customer/1' => [],
+    '/orders/product/1' => [],
 ];
 
 foreach ($validUrls as $url => $checks) {

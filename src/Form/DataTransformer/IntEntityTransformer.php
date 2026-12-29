@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Form\DataTransformer;
 
+use App\Entity\AbstractEntity;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\Form\Exception\TransformationFailedException;
@@ -16,7 +17,7 @@ class IntEntityTransformer implements DataTransformerInterface
     protected $em;
 
     /**
-     * @var string
+     * @var class-string<AbstractEntity>
      */
     protected $entityType;
 
@@ -56,9 +57,10 @@ class IntEntityTransformer implements DataTransformerInterface
             return null;
         }
 
-        $issue = $this->em->find($this->entityType, $entityId);
+        /** @var ?AbstractEntity $entity */
+        $entity = $this->em->find($this->entityType, $entityId);
 
-        if (null === $issue) {
+        if (null === $entity) {
             // causes a validation error
             // this message is not shown to the user
             // see the invalid_message option
@@ -69,6 +71,6 @@ class IntEntityTransformer implements DataTransformerInterface
             ));
         }
 
-        return $issue;
+        return $entity;
     }
 }

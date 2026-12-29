@@ -25,7 +25,7 @@ class ProductForm extends AbstractForm implements FormTypeInterface
 {
     use Taggable;
 
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         parent::buildForm($builder, $options);
 
@@ -114,7 +114,7 @@ class ProductForm extends AbstractForm implements FormTypeInterface
         $builder->addEventListener(FormEvents::PRE_SUBMIT, [$this, 'preSubmit']);
     }
 
-    private function addUrlsFields(FormBuilderInterface $builder)
+    private function addUrlsFields(FormBuilderInterface $builder): void
     {
         $builder
             ->add('url', TextType::class, [
@@ -152,9 +152,9 @@ class ProductForm extends AbstractForm implements FormTypeInterface
         ;
     }
 
-    public function preSubmit(FormEvent $event)
+    public function preSubmit(FormEvent $event): void
     {
-        /** @var array $model */
+        /** @var array $data */
         $data = $event->getData();
 
         $data['tags'] = $this->processTags($data);

@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: DbVersionsRepo::class)]
 #[ORM\Table(name: "db_versions")]
-class DbVersion
+class DbVersion extends AbstractEntity
 {
     #[ORM\Id]
     #[ORM\Column(type: "smallint", options: ["unsigned" => true])]

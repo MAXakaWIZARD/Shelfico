@@ -15,10 +15,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class RestocksController extends AbstractController
 {
-    /**
-     * @var Restock
-     */
-    protected $entity;
+    protected ?Restock $entity = null;
 
     #[Route("/restocks", name: "restocks")]
     public function indexAction(): Response
@@ -40,7 +37,7 @@ class RestocksController extends AbstractController
         $product = $this->findOr404(Product::class, $id);
 
         return $this->render('restocks/index.twig', [
-            'title' => 'Restocks of ' . $product->getTitle(),
+            'title' => 'Restocks of ' . $product->title,
             'restocks' => $this->getRepo(Restock::class)->findBy(['product' => $product], ['createdAt' => 'DESC']),
         ]);
     }

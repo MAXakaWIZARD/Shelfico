@@ -13,7 +13,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity]
 #[ORM\Table(name: "tags")]
 #[ORM\UniqueConstraint(name: "tags_title_idx", columns: ["title"])]
-class Tag implements JsonSerializable
+class Tag extends AbstractEntity implements JsonSerializable
 {
     #[ORM\Id]
     #[ORM\Column(type: "smallint", options: ["unsigned" => true])]

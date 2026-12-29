@@ -13,10 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class SettingsController extends AbstractController
 {
-    /**
-     * @var Setting
-     */
-    protected $entity;
+    protected ?Setting $entity = null;
 
     #[Route("/settings", name: "settings")]
     public function indexAction(): Response

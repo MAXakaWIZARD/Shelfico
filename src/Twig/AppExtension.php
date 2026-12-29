@@ -89,7 +89,7 @@ class AppExtension extends AbstractExtension
         ];
     }
 
-    public function assetize($url): string
+    public function assetize(mixed $url): string
     {
         if ($url) {
             return $url . '?v=' . time();
@@ -98,7 +98,7 @@ class AppExtension extends AbstractExtension
         return '';
     }
 
-    public function formatPrice($content): string
+    public function formatPrice(mixed $content): string
     {
         if ($content instanceof Money) {
             $content = (string) $content;
@@ -107,18 +107,17 @@ class AppExtension extends AbstractExtension
         return number_format((float) $content, 2, '.', ' ');
     }
 
-    /**
-     * @return mixed
-     */
-    public function getParameter(string $paramName)
+    public function getParameter(string $paramName): mixed
     {
         return $this->parameterBag->get($paramName);
     }
 
-
+    /**
+     * @return Tag[]
+     */
     public function getTags(): array
     {
-        if (!is_null($this->tags)) {
+        if (count($this->tags) > 0) {
             return $this->tags;
         }
 

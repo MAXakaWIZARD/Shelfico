@@ -27,7 +27,7 @@ use Symfony\Component\Validator\Constraints\Positive;
 
 class OrderForm extends AbstractForm implements FormTypeInterface
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         parent::buildForm($builder, $options);
 
@@ -239,7 +239,7 @@ class OrderForm extends AbstractForm implements FormTypeInterface
         $builder->addEventListener(FormEvents::POST_SET_DATA, [$this, 'postSetData']);
     }
 
-    public function preSubmit(FormEvent $event)
+    public function preSubmit(FormEvent $event): void
     {
         /** @var array $data */
         $data = $event->getData();
@@ -270,7 +270,7 @@ class OrderForm extends AbstractForm implements FormTypeInterface
         $event->setData($data);
     }
 
-    public function postSetData(FormEvent $event)
+    public function postSetData(FormEvent $event): void
     {
         /** @var Order $order */
         $order = $event->getData();
@@ -279,7 +279,7 @@ class OrderForm extends AbstractForm implements FormTypeInterface
         $event->getForm()->get('amount')->setData($order->amount->str());
     }
 
-    public function configureOptions(OptionsResolver $resolver)
+    public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Order::class,

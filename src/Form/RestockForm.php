@@ -24,7 +24,7 @@ use Symfony\Component\Validator\Constraints\Positive;
 
 class RestockForm extends AbstractForm implements FormTypeInterface
 {
-    public function buildForm(FormBuilderInterface $builder, array $options)
+    public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         parent::buildForm($builder, $options);
 
@@ -162,7 +162,7 @@ class RestockForm extends AbstractForm implements FormTypeInterface
         $builder->addEventListener(FormEvents::POST_SET_DATA, [$this, 'postSetData']);
     }
 
-    public function postSetData(FormEvent $event)
+    public function postSetData(FormEvent $event): void
     {
         /** @var Restock $restock */
         $restock = $event->getData();

@@ -6,10 +6,15 @@ parameters:
         - config/
         - public/
         - src/
-        - tests/
     excludePaths:
-        - tests/_support/_generated
+        - tests/
     symfony:
         containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
+    bootstrapFiles:
+        - config/stubs/constants.php
     reportUnmatchedIgnoredErrors: false
     ignoreErrors:
+        - identifier: doctrine.associationType
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
+

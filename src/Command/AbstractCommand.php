@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Command;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\Persistence\ObjectRepository;
+use Doctrine\ORM\EntityRepository;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -57,7 +57,14 @@ abstract class AbstractCommand extends Command
         parent::__construct();
     }
 
-    protected function getRepo(string $name): ObjectRepository
+    /**
+     * @template T of object
+     *
+     * @param class-string<T> $name
+     *
+     * @return EntityRepository<T>
+     */
+    protected function getRepo(string $name): EntityRepository
     {
         return $this->em->getRepository($name);
     }

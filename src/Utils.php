@@ -44,9 +44,9 @@ class Utils
         $pattern = '/^([0-9\.]+)[\s]*([A-Z]{0,2})$/i';
         $matches = [];
         if (preg_match($pattern, $str, $matches)) {
-            $unit = $matches[2] ? $matches[2] : 'B';
+            $unit = $matches[2] ?: 'B';
             if (isset(self::UNITS[$unit])) {
-                return (int) round($matches[1] * self::UNITS[$unit]);
+                return (int) round((float) $matches[1] * self::UNITS[$unit]);
             }
         }
 
@@ -176,7 +176,7 @@ class Utils
         return $output;
     }
 
-    public static function isOneWord(string $term)
+    public static function isOneWord(string $term): bool
     {
         $term = trim($term);
 

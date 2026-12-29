@@ -14,7 +14,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: ProductsRepo::class)]
 #[ORM\Table(name: "products")]
 #[ORM\UniqueConstraint(name: "products_sku_idx", columns: ["sku"])]
-class Product
+class Product extends AbstractEntity
 {
     use HasTags;
 

@@ -45,7 +45,7 @@ class DbExportCommand extends AbstractCommand
         parent::__construct($params, $em, $validator);
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('app:db-export');
         $this->setDescription('Export DB data');
@@ -169,7 +169,7 @@ class DbExportCommand extends AbstractCommand
         return $version;
     }
 
-    protected function rollbackVersion(DbVersion $version)
+    protected function rollbackVersion(DbVersion $version): void
     {
         $this->em->remove($version);
         $this->em->flush();
@@ -181,7 +181,7 @@ class DbExportCommand extends AbstractCommand
         $this->io->error("DB version rolled back to `$currentVersion`");
     }
 
-    protected function archiveOldDumps()
+    protected function archiveOldDumps(): void
     {
         if ($this->dryRun) {
             return;
@@ -216,7 +216,7 @@ class DbExportCommand extends AbstractCommand
     /**
      * Deletes old dumps, leaves only first dump of each month
      */
-    protected function deleteOldDumps()
+    protected function deleteOldDumps(): void
     {
         if ($this->dryRun) {
             return;

@@ -13,10 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class CustomersController extends AbstractController
 {
-    /**
-     * @var Customer
-     */
-    protected $entity;
+    protected ?Customer $entity = null;
 
     #[Route("/customers", name: "customers")]
     public function indexAction(): Response

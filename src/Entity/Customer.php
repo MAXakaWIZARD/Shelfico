@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: CustomersRepo::class)]
 #[ORM\Table(name: "customers")]
-class Customer
+class Customer extends AbstractEntity
 {
     #[ORM\Id]
     #[ORM\Column(type: "smallint", options: ["unsigned" => true])]

@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\AbstractEntity;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\Persistence\ObjectRepository;
+use Doctrine\ORM\EntityRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController as BaseController;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,12 +24,19 @@ class AbstractController extends BaseController
         $this->em = $em;
     }
 
-    protected function abort(int $code, string $message = '', array $headers = [])
+    protected function abort(int $code, string $message = '', array $headers = []): never
     {
         throw new HttpException($code, $message, null, $headers);
     }
 
-    protected function getRepo(string $name): ObjectRepository
+    /**
+     * @template T of object
+     *
+     * @param class-string<T> $name
+     *
+     * @return EntityRepository<T>
+     */
+    protected function getRepo(string $name): EntityRepository
     {
         return $this->em->getRepository($name);
     }
@@ -78,8 +86,16 @@ class AbstractController extends BaseController
         return (string) $form->getErrors(true, false);
     }
 
-    protected function findOr404(string $className, int $id)
+    /**
+     * @template T of object
+     *
+     * @param class-string<T> $className
+     *
+     * @return T|null
+     */
+    protected function findOr404(string $className, int $id): ?object
     {
+        /** @var ?AbstractEntity $entity */
         $entity = $this->em->find($className, $id);
         if (!is_object($entity)) {
             $this->abort(Response::HTTP_NOT_FOUND, "Specified $className does not exist");

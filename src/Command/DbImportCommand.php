@@ -42,7 +42,7 @@ class DbImportCommand extends AbstractCommand
         parent::__construct($params, $em, $validator);
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('app:db-import');
         $this->setDescription('Import DB data');
@@ -193,7 +193,7 @@ class DbImportCommand extends AbstractCommand
         return 0;
     }
 
-    private function displayVersionInfo(string $currentVersion, string $newVersion)
+    private function displayVersionInfo(string $currentVersion, string $newVersion): void
     {
         $this->io->note("DB version `$currentVersion` => `$newVersion`");
         if ($currentVersion > $newVersion) {
