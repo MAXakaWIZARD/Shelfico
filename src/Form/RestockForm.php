@@ -72,7 +72,7 @@ class RestockForm extends AbstractForm implements FormTypeInterface
                 'required' => true,
                 'attr' => [
                     'class' => 'form-select',
-                    'title' => 'qty / buy / buy / sale / sale'
+                    'title' => 'qty / buy / buy / sale / sale',
                 ],
                 'label_attr' => [
                     'class' => 'input-group-text fas fa-cube',

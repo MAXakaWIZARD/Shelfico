@@ -65,7 +65,7 @@ class IntEntityTransformer implements DataTransformerInterface
             throw new TransformationFailedException(sprintf(
                 'An entity "%s" with id "%s" does not exist!',
                 $this->entityType,
-                $entityId
+                $entityId,
             ));
         }
 

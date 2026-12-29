@@ -20,10 +20,10 @@ abstract class AbstractForm extends AbstractType implements FormTypeInterface
     protected Warehouse $warehouse;
 
     public function __construct(
-        UrlGeneratorInterface $urlGenerator, 
+        UrlGeneratorInterface $urlGenerator,
         EntityManagerInterface $em,
         Settings $settings,
-        Warehouse $warehouse
+        Warehouse $warehouse,
     ) {
         $this->urlGenerator = $urlGenerator;
         $this->em = $em;

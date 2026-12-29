@@ -48,7 +48,7 @@ abstract class AbstractCommand extends Command
     public function __construct(
         ParameterBagInterface $params,
         EntityManagerInterface $em,
-        ValidatorInterface $validator
+        ValidatorInterface $validator,
     ) {
         $this->params = $params;
         $this->em = $em;

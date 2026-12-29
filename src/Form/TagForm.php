@@ -47,11 +47,11 @@ class TagForm extends AbstractForm implements FormTypeInterface
                 'required' => true,
                 'class' => LabelClass::class,
                 'attr' => [
-                    'class' => 'form-select'
+                    'class' => 'form-select',
                 ],
                 'label_attr' => [
                     'class' => 'input-group-text fas fa-palette',
-                    'title' => 'Color'
+                    'title' => 'Color',
                 ],
             ])
         ;
@@ -67,7 +67,7 @@ class TagForm extends AbstractForm implements FormTypeInterface
                 'id' => 'tag_edit_form',
                 'v-form-unload-watcher' => '',
                 'action' => $this->urlGenerator->generate('tags.save'),
-            ]
+            ],
         ]);
     }
 }

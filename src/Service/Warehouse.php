@@ -20,8 +20,7 @@ class Warehouse
         protected Settings $settings,
         protected ParameterBagInterface $params,
         protected EntityManagerInterface $em,
-    ) {
-    }
+    ) {}
 
     public function exportStocks(): void
     {

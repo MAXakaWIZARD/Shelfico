@@ -35,7 +35,7 @@ class DbExportCommand extends AbstractCommand
         ParameterBagInterface $params,
         EntityManagerInterface $em,
         ValidatorInterface $validator,
-        DbSync $dbSync
+        DbSync $dbSync,
     ) {
         $this->params = $params;
         $this->em = $em;
@@ -54,7 +54,7 @@ class DbExportCommand extends AbstractCommand
             'dry-run',
             'd',
             InputOption::VALUE_NONE,
-            'execute dry run - do not export anything'
+            'execute dry run - do not export anything',
         );
     }
 
@@ -209,7 +209,7 @@ class DbExportCommand extends AbstractCommand
         $this->io->note(sprintf(
             'Archived %d of %d old DB dumps',
             $archivedCount,
-            count($oldDumps)
+            count($oldDumps),
         ));
     }
 
@@ -252,7 +252,7 @@ class DbExportCommand extends AbstractCommand
         $this->io->note(sprintf(
             'Deleted %d of %d old DB dumps',
             $deletedCount,
-            count($dumps)
+            count($dumps),
         ));
     }
 }

@@ -19,8 +19,7 @@ class AppListener implements EventSubscriberInterface
         private readonly ParameterBagInterface $parameterBag,
         private readonly Environment $twig,
         private readonly Settings $settings,
-    ) {
-    }
+    ) {}
 
     protected function defineConstants(): void
     {
@@ -42,7 +41,7 @@ class AppListener implements EventSubscriberInterface
         }
 
         $this->twig->getExtension(CoreExtension::class)->setTimezone(
-            $this->settings->get(Settings::TIMEZONE)
+            $this->settings->get(Settings::TIMEZONE),
         );
 
         $this->defineConstants();

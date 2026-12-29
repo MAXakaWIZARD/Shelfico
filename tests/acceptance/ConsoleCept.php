@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 $i = new AcceptanceTester($scenario);
 $i->wantTo('test console');
 
@@ -8,15 +10,15 @@ $basicCommands = [
         'cmd' => '"' . $_SERVER['BIN_PHP'] . '" bin/console --env=test',
         'output' => [
             'Shélfico console',
-            'Available commands:'
-        ]
+            'Available commands:',
+        ],
     ],
     [
         'cmd' => '"' . $_SERVER['BIN_PHP'] . '" bin/console app:db-import --dry-run --env=test',
         'output' => [
             'Database import (DRY RUN)',
             'About to import file',
-        ]
+        ],
     ],
     [
         'cmd' => '"' . $_SERVER['BIN_PHP'] . '" bin/console doctrine:schema:validate --env=test',

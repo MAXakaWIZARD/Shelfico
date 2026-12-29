@@ -10,7 +10,6 @@ use App\Service\Settings;
 use App\Service\Warehouse;
 use App\Utils;
 use App\Utils\Money;
-use Brick\Math\BigDecimal;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Process\Process;
@@ -30,7 +29,7 @@ class AppExtension extends AbstractExtension
         EntityManagerInterface $em,
         ParameterBagInterface $parameterBag,
         Settings $settings,
-        Warehouse $warehouse
+        Warehouse $warehouse,
     ) {
         $this->em = $em;
         $this->parameterBag = $parameterBag;
@@ -44,39 +43,39 @@ class AppExtension extends AbstractExtension
             new TwigFunction(
                 'get_tags',
                 [$this, 'getTags'],
-                ['is_safe' => ['html']]
+                ['is_safe' => ['html']],
             ),
             new TwigFunction(
                 'get_parameter',
                 [$this, 'getParameter'],
-                ['is_safe' => ['html']]
+                ['is_safe' => ['html']],
             ),
             new TwigFunction(
                 'get_product_photo_url',
                 [$this, 'getProductPhotoUrl'],
-                ['is_safe' => ['html']]
+                ['is_safe' => ['html']],
             ),
             new TwigFunction(
                 'process_output',
                 function (Process $process) {
                     return Utils::getHtmlFriendlyProcessOutput($process);
                 },
-                ['is_safe' => ['html']]
+                ['is_safe' => ['html']],
             ),
             new TwigFunction(
                 'get_setting',
                 [$this, 'getSetting'],
-                ['is_safe' => ['html']]
+                ['is_safe' => ['html']],
             ),
             new TwigFunction(
                 'calc_profit',
                 [$this, 'calcProfit'],
-                ['is_safe' => ['html']]
+                ['is_safe' => ['html']],
             ),
             new TwigFunction(
                 'calc_buy_price',
                 [$this, 'calcBuyPrice'],
-                ['is_safe' => ['html']]
+                ['is_safe' => ['html']],
             ),
         ];
     }

@@ -16,12 +16,11 @@ class DbSync
     public function __construct(
         protected ParameterBagInterface $params,
         protected EntityManagerInterface $em,
-    ) {
-    }
+    ) {}
 
     public function getExportCmd(
         string $dumpPath,
-        bool $onlyStructure = false
+        bool $onlyStructure = false,
     ): array {
         $processUser = IS_WINDOWS ? 'win' : posix_getpwuid(posix_geteuid())['name'];
         $logPath = $this->params->get('kernel.logs_dir') . '/mysqldump_' . $processUser . '.log';
@@ -66,14 +65,14 @@ class DbSync
             $this->params->get('database_user'),
             $this->params->get('database_password'),
             $this->params->get('database_name'),
-            $dumpPath
+            $dumpPath,
         );
     }
 
     private function getDumpFilePath(
         bool $isBackup = false,
         bool $isStructure = false,
-        string $version = ''
+        string $version = '',
     ): string {
         $dir = $isBackup ? $this->params->get('paths.db_backups') : $this->params->get('paths.db_dumps');
         $version = $version ?: $this->generateNewVersion();
@@ -110,7 +109,7 @@ class DbSync
     public function findDumps(
         bool $includeStructure = false,
         bool $onlyArchives = false,
-        string $sortDir = 'DESC'
+        string $sortDir = 'DESC',
     ): array {
         $dumps = [];
 

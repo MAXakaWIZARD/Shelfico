@@ -25,7 +25,7 @@ trait Util
                 $this->addSql(
                     "UPDATE $tableName 
                     SET $columnName = '{$value}'
-                    WHERE ISNULL($columnName)"
+                    WHERE ISNULL($columnName)",
                 );
             }
         }
@@ -48,7 +48,7 @@ trait Util
                 $this->addSql(
                     "UPDATE $tableName 
                     SET $columnName = NULL
-                    WHERE $columnName = '{$value}'"
+                    WHERE $columnName = '{$value}'",
                 );
             }
         }

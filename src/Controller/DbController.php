@@ -20,7 +20,7 @@ class DbController extends AbstractController
     private $dbSync;
 
     public function __construct(
-        DbSync $dbSync
+        DbSync $dbSync,
     ) {
         $this->dbSync = $dbSync;
     }
@@ -28,7 +28,7 @@ class DbController extends AbstractController
     #[Route("/db/backup", name: "db.backup")]
     public function dbBackupAction(Request $request): Response
     {
-        $isDryRun = (int)$request->query->get('force') == 0;
+        $isDryRun = (int) $request->query->get('force') == 0;
 
         $cmd = ['app:db-export'];
         if ($isDryRun) {
@@ -47,7 +47,7 @@ class DbController extends AbstractController
     #[Route("/db/import", name: "db.import")]
     public function dbImportAction(Request $request): Response
     {
-        $isDryRun = (int)$request->query->get('force') == 0;
+        $isDryRun = (int) $request->query->get('force') == 0;
 
         $cmd = ['app:db-import'];
         $cmd[] = $isDryRun ? '-d' : '-f';
@@ -72,7 +72,7 @@ class DbController extends AbstractController
         $process = $this->execConsoleCommand(['doctrine:schema:validate']);
         $output = Utils::getHtmlFriendlyProcessOutput($process);
 
-        $isDryRun = (int)$request->query->get('force') == 0;
+        $isDryRun = (int) $request->query->get('force') == 0;
 
         $cmd = ['doctrine:schema:update'];
         $cmd[] = $isDryRun ? '--dump-sql' : '--force';

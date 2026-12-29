@@ -32,7 +32,7 @@ class DbImportCommand extends AbstractCommand
         ParameterBagInterface $params,
         EntityManagerInterface $em,
         ValidatorInterface $validator,
-        DbSync $dbSync
+        DbSync $dbSync,
     ) {
         $this->params = $params;
         $this->em = $em;
@@ -51,28 +51,28 @@ class DbImportCommand extends AbstractCommand
             'dry-run',
             'd',
             InputOption::VALUE_NONE,
-            'execute dry run - do not import anything'
+            'execute dry run - do not import anything',
         );
 
         $this->addOption(
             'force',
             'f',
             InputOption::VALUE_NONE,
-            'do not ask any confirmations'
+            'do not ask any confirmations',
         );
 
         $this->addOption(
             'skip-purge',
             null,
             InputOption::VALUE_NONE,
-            'do not purge db'
+            'do not purge db',
         );
 
         $this->addOption(
             'skip-backup',
             null,
             InputOption::VALUE_NONE,
-            'do not create backup'
+            'do not create backup',
         );
     }
 
@@ -80,7 +80,7 @@ class DbImportCommand extends AbstractCommand
     {
         parent::execute($input, $output);
 
-        $this->dryRun = (bool)$input->getOption('dry-run');
+        $this->dryRun = (bool) $input->getOption('dry-run');
         $force = (bool) $input->getOption('force');
         $skipPurge = (bool) $input->getOption('skip-purge');
         $skipBackup = (bool) $input->getOption('skip-backup');
@@ -117,7 +117,7 @@ class DbImportCommand extends AbstractCommand
             $cmds[] = [
                 $this->getParameter('bin.gzip'),
                 '-9',
-                $backupPath
+                $backupPath,
             ];
         }
 
@@ -184,7 +184,7 @@ class DbImportCommand extends AbstractCommand
                 $this->io->error(sprintf(
                     'Execution failed: [%d] (%s)',
                     $process->getExitCode(),
-                    $process->getExitCodeText()
+                    $process->getExitCodeText(),
                 ));
                 return 1;
             }

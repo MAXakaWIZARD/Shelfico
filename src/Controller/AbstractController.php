@@ -42,8 +42,8 @@ class AbstractController extends BaseController
             ],
             $command,
             [
-               '--env=' .  $this->getParameter('kernel.environment'),
-            ]
+                '--env=' . $this->getParameter('kernel.environment'),
+            ],
         );
     }
 
@@ -52,14 +52,14 @@ class AbstractController extends BaseController
         return $this->execShellCommand(
             $this->getConsoleCmd($command),
             '',
-            $timeout
+            $timeout,
         );
     }
 
     protected function execShellCommand(
         array $command,
         string $workingDir = '',
-        ?float $timeout = null
+        ?float $timeout = null,
     ): Process {
         set_time_limit(0);
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Symfony\Component\Dotenv\Dotenv;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Finder\Finder;
@@ -12,7 +14,7 @@ $_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = 'test';
 
 require_once(__DIR__ . '/../../vendor/autoload.php');
 
-(new Dotenv())->bootEnv(__DIR__.'/../../.env');
+(new Dotenv())->bootEnv(__DIR__ . '/../../.env');
 
 $path = realpath(__DIR__ . '/../../');
 if ($path === false) {
@@ -32,7 +34,7 @@ $db = new mysqli(
     $_SERVER['DATABASE_USER'],
     $_SERVER['DATABASE_PASSWORD'],
     $_SERVER['DATABASE_NAME'],
-    $_SERVER['DATABASE_PORT']
+    (int) $_SERVER['DATABASE_PORT'],
 );
 $queries = [
     "DELETE FROM products WHERE title LIKE '%Test product%'",

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 $i = new AcceptanceTester($scenario);
 $i->wantTo('test base pages');
 

@@ -19,8 +19,7 @@ class ProductsController extends AbstractController
 
     public function __construct(
         private Warehouse $warehouse,
-    ) {
-    }
+    ) {}
 
     #[Route("/products", name: "products")]
     public function indexAction(): Response

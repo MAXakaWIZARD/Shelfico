@@ -23,7 +23,7 @@ class CustomersRepo extends EntityRepo
                 SUM(o.quantity * o.price) as spent
             FROM orders o
             GROUP BY o.customer_id',
-            $rsm
+            $rsm,
         );
 
         $rawData = $query->getResult();

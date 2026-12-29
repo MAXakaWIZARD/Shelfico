@@ -18,7 +18,7 @@ class RestocksRepo extends EntityRepo
                 SUM(r.quantity) as quantity
             FROM restocks r
             WHERE r.product_id = :productId',
-            $rsm
+            $rsm,
         )->setParameter('productId', $product->id);
 
         return (int) $query->getSingleResult()['quantity'];
@@ -32,7 +32,7 @@ class RestocksRepo extends EntityRepo
             'SELECT
                 SUM(r.quantity * r.price) as amount
             FROM restocks r',
-            $rsm
+            $rsm,
         );
 
         return $query->getSingleResult()['amount'];
@@ -49,7 +49,7 @@ class RestocksRepo extends EntityRepo
             WHERE r.product_id = :productId
             ORDER BY r.created_at DESC
             LIMIT 1',
-            $rsm
+            $rsm,
         )->setParameter('productId', $product->id);
 
         $result = $query->getResult();

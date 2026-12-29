@@ -29,7 +29,7 @@ class IndexController extends AbstractController
     public function __construct(
         DbSync $dbSync,
         EnvChecker $envChecker,
-        Warehouse $warehouse
+        Warehouse $warehouse,
     ) {
         $this->dbSync = $dbSync;
         $this->envChecker = $envChecker;

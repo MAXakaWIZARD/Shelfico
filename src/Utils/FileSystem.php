@@ -26,7 +26,7 @@ class FileSystem
         string $sourcePath,
         string $destPath,
         int $folderPermission = 0755,
-        int $filePermission = 0644
+        int $filePermission = 0644,
     ): bool {
         //source=file & dest=dir => copy file to dest-dir
         /*
@@ -98,7 +98,7 @@ class FileSystem
         string $sourcePath,
         string $destinationPath,
         int $folderPermission = 0755,
-        int $filePermission = 0644
+        int $filePermission = 0644,
     ): bool {
         $result = true;
 
@@ -254,7 +254,7 @@ class FileSystem
         string $directory,
         array $extensions = [],
         bool $recursive = true,
-        bool $returnBasenames = false // return only basenames instead of full paths
+        bool $returnBasenames = false, // return only basenames instead of full paths
     ): array {
         $foundFiles = [];
 

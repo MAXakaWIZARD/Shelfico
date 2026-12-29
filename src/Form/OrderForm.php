@@ -97,7 +97,7 @@ class OrderForm extends AbstractForm implements FormTypeInterface
                 'required' => true,
                 'attr' => [
                     'class' => 'form-select',
-                    'title' => 'qty / last buy / buy / sale'
+                    'title' => 'qty / last buy / buy / sale',
                 ],
                 'label_attr' => [
                     'class' => 'input-group-text fas fa-cube',

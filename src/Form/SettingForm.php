@@ -101,7 +101,7 @@ class SettingForm extends AbstractForm implements FormTypeInterface
                 'id' => 'setting_edit_form',
                 'v-form-unload-watcher' => '',
                 'action' => $this->urlGenerator->generate('settings.save'),
-            ]
+            ],
         ]);
     }
 }

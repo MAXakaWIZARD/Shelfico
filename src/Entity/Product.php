@@ -57,7 +57,7 @@ class Product
         type: "decimal",
         precision: 20,
         scale: 2,
-        options: ["comment" => "Last buy price"]
+        options: ["comment" => "Last buy price"],
     )]
     public string $lastBuyPrice = '0';
 
@@ -65,7 +65,7 @@ class Product
         type: "decimal",
         precision: 20,
         scale: 2,
-        options: ["comment" => "Supplier sale price"]
+        options: ["comment" => "Supplier sale price"],
     )]
     public string $supplierSalePrice = '0';
 

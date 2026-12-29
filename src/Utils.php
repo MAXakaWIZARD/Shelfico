@@ -31,12 +31,12 @@ class Utils
     ];
 
     private const DIVIDERS = [
-         self::PB => 'PB',
-         self::TB => 'TB',
-         self::GB => 'GB',
-         self::MB => 'MB',
-         self::KB => 'KB',
-         self::B => 'B',
+        self::PB => 'PB',
+        self::TB => 'TB',
+        self::GB => 'GB',
+        self::MB => 'MB',
+        self::KB => 'KB',
+        self::B => 'B',
     ];
 
     public static function fileSizeStrToBytes(string $str): int
@@ -77,7 +77,7 @@ class Utils
     public static function formatBytesEx(
         int $bytes,
         int $divider,
-        int $floatDigits = 1
+        int $floatDigits = 1,
     ): string {
         $label = self::DIVIDERS[$divider];
 
@@ -86,14 +86,14 @@ class Utils
 
     public static function formatGbytes(
         int $bytes,
-        int $floatDigits = 1
+        int $floatDigits = 1,
     ): string {
         return self::formatBytesEx($bytes, static::GB, $floatDigits);
     }
 
     public static function formatMbytes(
         int $bytes,
-        int $floatDigits = 1
+        int $floatDigits = 1,
     ): string {
         return self::formatBytesEx($bytes, static::MB, $floatDigits);
     }
@@ -105,7 +105,7 @@ class Utils
         iterable &$data,
         string $field,
         string $direction = 'ASC',
-        bool $preserveKeys = false
+        bool $preserveKeys = false,
     ): void {
         $direction = strtoupper($direction);
         $array = self::prepareDataForSorting($data, $field, $direction);

@@ -19,7 +19,7 @@ class OrdersRepo extends EntityRepo
             'SELECT
                 SUM(o.profit) as profit
             FROM orders o',
-            $rsm
+            $rsm,
         );
 
         return $query->getSingleResult()['profit'];
@@ -38,7 +38,7 @@ class OrdersRepo extends EntityRepo
                 SUM(o.quantity) as quantity
             FROM orders o
             WHERE o.product_id = :productId',
-            $rsm
+            $rsm,
         )->setParameter('productId', $product->id);
 
         return (int) $query->getSingleResult()['quantity'];
@@ -57,7 +57,7 @@ class OrdersRepo extends EntityRepo
                 SUM(o.quantity) as quantity
             FROM orders o
             WHERE o.product_id = :productId AND o.profit > 0',
-            $rsm
+            $rsm,
         )->setParameter('productId', $product->id);
 
         return (int) $query->getSingleResult()['quantity'];
@@ -71,7 +71,7 @@ class OrdersRepo extends EntityRepo
             'SELECT
                 SUM(o.quantity * o.price) as amount
             FROM orders o',
-            $rsm
+            $rsm,
         );
 
         return $query->getSingleResult()['amount'];

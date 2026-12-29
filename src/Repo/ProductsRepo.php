@@ -45,7 +45,7 @@ class ProductsRepo extends EntityRepo
             JOIN products_tags mt ON mt.tag_id = t.id
             GROUP BY mt.tag_id
             ORDER BY t.title ASC',
-            $rsm
+            $rsm,
         );
 
         return $query->getResult();
