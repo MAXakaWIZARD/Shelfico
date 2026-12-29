@@ -62,8 +62,6 @@
     },
     "require-dev": {
         "symfony/dotenv": "~7.4",
-        "squizlabs/php_codesniffer": "~4.0",
-        "phpcompatibility/php-compatibility": "~10.0@dev",
         "codeception/codeception": "~5.2",
         "codeception/module-asserts": "~3.0",
         "codeception/module-phpbrowser": "~4.0",
@@ -71,7 +69,12 @@
         "codeception/module-filesystem": "~3.0",
         "behat/gherkin": "~4.6",
         "symfony/stopwatch": "~7.4",
-        "symfony/web-profiler-bundle": "~7.4"
+        "symfony/web-profiler-bundle": "~7.4",
+        "friendsofphp/php-cs-fixer": "~3.95",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.4",
+        "phpstan/phpstan-doctrine": "^2.1",
+        "phpstan/phpstan-symfony": "^2.1"
     },
     "config": {
         "preferred-install": {
@@ -84,9 +87,9 @@
         "allow-plugins": {
             "composer/installers": true,
             "oomphinc/composer-installers-extender": true,
+            "phpstan/extension-installer": true,
             "symfony/flex": true,
-            "symfony/runtime": true,
-            "dealerdirect/phpcodesniffer-composer-installer": true
+            "symfony/runtime": true
         }
     },
     "autoload": {
@@ -120,8 +123,10 @@
             "@npm-i",
             "@npm-encore-dev"
         ],
-        "phpcs": "phpcs",
-        "phpcbf": "phpcbf",
+        "phpstan": "phpstan analyze --no-progress --ansi",
+        "phpcsf-check": "php-cs-fixer check -v --show-progress=dots --ansi --config=.php-cs-fixer.dist.php",
+        "phpcsf-check-diff": "php-cs-fixer check --diff -v --show-progress=dots --ansi --config=.php-cs-fixer.dist.php",
+        "phpcsf-fix": "php-cs-fixer fix --show-progress=dots --ansi --config=.php-cs-fixer.dist.php",
         "codecept": "codecept run",
         "coverage": "codecept run --coverage --coverage-xml --coverage-html",
         "composer-validate": "composer validate --strict",
@@ -134,7 +139,8 @@
         "tests": [
             "@composer-validate",
             "@lint-sf",
-            "@phpcs",
+            "@phpstan",
+            "@phpcsf-check",
             "@codecept"
         ]
     },
