@@ -11,15 +11,12 @@ use Symfony\Component\Form\Exception\TransformationFailedException;
 
 class IntEntityTransformer implements DataTransformerInterface
 {
-    /**
-     * @var ObjectManager
-     */
-    protected $em;
+    protected ObjectManager $em;
 
     /**
      * @var class-string<AbstractEntity>
      */
-    protected $entityType;
+    protected string $entityType;
 
     public function __construct(ObjectManager $em, string $entityType)
     {
