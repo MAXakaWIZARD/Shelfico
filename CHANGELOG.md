@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.7.0](https://github.com/MAXakaWIZARD/Shelfico/compare/v1.6.0...v1.7.0) (2026-12-29)
+
+### Features
+
+* replace PHP_CodeSniffer with PhpStan + PHP_CS_Fixer ([2f82b87](https://github.com/MAXakaWIZARD/Shelfico/commit/2f82b87c4f55c47b00bb464bb148f092d5f4ebf0))
+
+### Bug Fixes
+
+* fix a lot of issues found by PHPStan ([bcca428](https://github.com/MAXakaWIZARD/Shelfico/commit/bcca428dddb033dc555edc103d2bbcbd83271eb3))
+* fix all php cs fixer warnings ([30e2d96](https://github.com/MAXakaWIZARD/Shelfico/commit/30e2d96004ce8096d4efba5accf2080439841040))
+* fix data transformers definitions mismatch ([51d10a0](https://github.com/MAXakaWIZARD/Shelfico/commit/51d10a0f512c0f741d3a2e1fedcb695acbc16867))
+* fix property type mismatch for createdAt on all entities ([73a1591](https://github.com/MAXakaWIZARD/Shelfico/commit/73a15918b988e2452a1ef0c39be74246380090a6))
+* remove unused code from AbstractForm ([495a5c0](https://github.com/MAXakaWIZARD/Shelfico/commit/495a5c0c959fa816fc59c4bd421412747751328f))
+
 ## [1.6.0](https://github.com/MAXakaWIZARD/Shelfico/compare/v1.5.0...v1.6.0) (2026-12-23)
 
 ### Features
